@@ -2150,13 +2150,7 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Optimized Release APK
-        run: gradle assembleRelease --no-daemon
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-         - name: Find and Package APK
+      - name: Find and Package APK
         shell: bash
         run: |
           mkdir -p dist
