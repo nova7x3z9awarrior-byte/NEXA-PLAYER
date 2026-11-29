@@ -2137,47 +2137,24 @@ jobs:
           EOF
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.7'
 
       - name: Accept Android Licenses
-        shell: bash
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Optimized Release APK
-        shell: bash
-        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
 
-      - name: Package APK and ZIP
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p dist
-
-          APK="app/build/outputs/apk/release/app-release.apk"
-          if [ ! -f "$APK" ]; then
-            echo "Expected APK not found: $APK"
-            echo "Searching for generated APK files..."
-            find . -type f -name '*.apk' -print || true
-            exit 1
-          fi
-
-          cp "$APK" dist/NexaPlay-2.1.apk
-          (cd dist && zip -q -j NexaPlay-2.1-Release.zip NexaPlay-2.1.apk)
-
-      - name: Upload APK and ZIP
-        uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
         with:
-          name: NexaPlay-2.1-Release
-          path: |
-            dist/NexaPlay-2.1.apk
-            dist/NexaPlay-2.1-Release.zip
-          if-no-files-found: error
-          retention-days: 14
+          name: NexaPlay-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
