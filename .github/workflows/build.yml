@@ -89,6 +89,7 @@ jobs:
               <uses-permission android:name="android.permission.USE_BIOMETRIC" />
           
               <application
+                  android:name=".NexaPlayApp"
                   android:allowBackup="false"
                   android:icon="@drawable/ic_logo"
                   android:label="NexaPlay"
@@ -304,23 +305,23 @@ jobs:
               xmlns:app="http://schemas.android.com/apk/res-auto"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
           
-              <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="52dp" android:background="#000000" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="14dp">
+              <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="44dp" android:background="#000000" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="14dp">
                   <ImageView android:id="@+id/btnBackMain" android:layout_width="34dp" android:layout_height="34dp" android:padding="5dp" android:src="@drawable/ic_back" android:visibility="gone" />
-                  <TextView android:id="@+id/tvTopTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="Folders" android:textColor="#FFFFFF" android:textSize="25sp" android:textStyle="bold" />
+                  <TextView android:id="@+id/tvTopTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="Folders" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
                   <ImageView android:id="@+id/btnViewToggle" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_folder" />
                   <ImageView android:id="@+id/btnSort" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_sort" android:visibility="gone" />
                   <ImageView android:id="@+id/btnSearch" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_search" />
                   <ImageView android:id="@+id/btnSettings" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_grid" />
               </LinearLayout>
           
-              <HorizontalScrollView android:id="@+id/shortcutBar" android:layout_width="match_parent" android:layout_height="78dp" android:layout_below="@id/topBar" android:scrollbars="none">
+              <HorizontalScrollView android:id="@+id/shortcutBar" android:layout_width="match_parent" android:layout_height="58dp" android:layout_below="@id/topBar" android:scrollbars="none">
                   <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp">
-                      <LinearLayout android:layout_width="88dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_music" android:contentDescription="Music"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Music" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
-                      <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_transfer" android:contentDescription="File Transfer"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="File Transfer" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
-                      <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_status" android:contentDescription="Status Saver"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Status Saver" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
-                      <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_playlists" android:contentDescription="My Playlists"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="My Playlists" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
-                      <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_cleaner" android:contentDescription="Cleaner"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Cleaner" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
-                      <LinearLayout android:layout_width="92dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="48dp" android:layout_height="38dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_privacy" android:contentDescription="Privacy"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Privacy" android:textColor="#D7DCE4" android:textSize="12sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="72dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_music" android:contentDescription="Music"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Music" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="76dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_transfer" android:contentDescription="File Transfer"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="File Transfer" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="76dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_status" android:contentDescription="Status Saver"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Status Saver" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="76dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_playlists" android:contentDescription="My Playlists"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="My Playlists" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="76dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_cleaner" android:contentDescription="Cleaner"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Cleaner" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
+                      <LinearLayout android:layout_width="76dp" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical"><ImageView android:layout_width="36dp" android:layout_height="28dp" android:scaleType="fitCenter" android:src="@drawable/shortcut_privacy" android:contentDescription="Privacy"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Privacy" android:textColor="#D7DCE4" android:textSize="10sp"/></LinearLayout>
                   </LinearLayout>
               </HorizontalScrollView>
           
@@ -346,7 +347,7 @@ jobs:
           
               <TextView android:id="@+id/tvEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:gravity="center" android:padding="24dp" android:text="No videos found" android:textColor="#888888" android:textSize="14sp" android:visibility="gone" />
           
-              <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/multiSelectBar" android:clipToPadding="false" android:paddingBottom="88dp" android:paddingTop="4dp" />
+              <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/multiSelectBar" android:clipToPadding="false" android:paddingBottom="72dp" android:paddingTop="4dp" />
           
               <LinearLayout android:id="@+id/mePanel" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/topBar" android:layout_above="@id/bottomNav" android:background="#000000" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
                   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your NexaPlay" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
@@ -372,20 +373,20 @@ jobs:
           
               <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabResume" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@id/bottomNav" android:layout_alignParentEnd="true" android:layout_margin="16dp" android:src="@drawable/ic_play" app:backgroundTint="#2979FF" app:tint="#FFFFFF" />
           
-              <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="62dp" android:layout_alignParentBottom="true" android:background="#0A0A0A" app:itemIconTint="#64B5F6" app:itemTextColor="#FFFFFF" app:menu="@menu/bottom_nav_menu" />
+              <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="56dp" android:layout_alignParentBottom="true" android:background="#0A0A0A" app:itemIconTint="#64B5F6" app:itemTextColor="#FFFFFF" app:menu="@menu/bottom_nav_menu" />
           </RelativeLayout>
           EOF
 
           cat << 'EOF' > app/src/main/res/layout/item_folder.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="78dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="22dp" android:paddingEnd="16dp">
-              <FrameLayout android:layout_width="64dp" android:layout_height="46dp">
-                  <ImageView android:id="@+id/ivFolder" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="0dp" android:src="@drawable/ic_folder" android:scaleType="fitXY" />
-                  <TextView android:id="@+id/tvFolderBadge" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:background="@drawable/bg_folder_badge" android:gravity="center" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="12dp">
+              <FrameLayout android:layout_width="48dp" android:layout_height="36dp">
+                  <ImageView android:id="@+id/ivFolder" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_folder" android:scaleType="fitXY" />
+                  <TextView android:id="@+id/tvFolderBadge" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="top|end" android:background="@drawable/bg_folder_badge" android:gravity="center" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:visibility="gone" />
               </FrameLayout>
-              <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
-                  <TextView android:id="@+id/tvFolderName" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#D7DCE4" android:textSize="21sp" />
-                  <TextView android:id="@+id/tvVideoCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="#D7DCE4" android:textSize="16sp" />
+              <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+                  <TextView android:id="@+id/tvFolderName" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#D7DCE4" android:textSize="14sp" />
+                  <TextView android:id="@+id/tvVideoCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:textColor="#D7DCE4" android:textSize="11sp" />
               </LinearLayout>
           </LinearLayout>
           EOF
@@ -547,49 +548,49 @@ jobs:
               <View android:id="@+id/touchOverlay" android:layout_width="match_parent" android:layout_height="match_parent" />
           
               <TextView android:id="@+id/tvGestureHud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:background="#CC000000" android:paddingHorizontal="18dp" android:paddingVertical="10dp" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
-              <TextView android:id="@+id/tvFastBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_marginTop="16dp" android:background="#CC000000" android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:text="2X Fast Play" android:textColor="#64B5F6" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
+              <TextView android:id="@+id/tvFastBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_marginTop="16dp" android:background="#CC000000" android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:text="2X Fast Play" android:textColor="#64B5F6" android:textSize="12sp" android:textStyle="bold" android:visibility="gone" />
           
               <ImageView android:id="@+id/btnUnlock" android:layout_width="42dp" android:layout_height="42dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:layout_marginStart="18dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_vault" android:visibility="gone" />
           
               <RelativeLayout android:id="@+id/controlsOverlay" android:layout_width="match_parent" android:layout_height="match_parent">
           
-                  <LinearLayout android:id="@+id/topControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_player_toolbar" android:layout_marginHorizontal="10dp" android:layout_marginTop="8dp" android:paddingHorizontal="10dp" android:paddingTop="7dp" android:paddingBottom="7dp">
-                      <ImageView android:id="@+id/btnPlayerBack" android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_back" />
-                      <TextView android:id="@+id/tvPlayerTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp" android:layout_weight="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="2" android:shadowColor="#AA000000" android:shadowRadius="4" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
-                      <ImageView android:id="@+id/btnAudioTrack" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:padding="7dp" android:src="@drawable/ic_audio" />
-                      <ImageView android:id="@+id/btnSubtitles" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:padding="7dp" android:src="@drawable/ic_sub" />
-                      <TextView android:id="@+id/btnHwSw" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="4dp" android:gravity="center" android:paddingHorizontal="6dp" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="HW" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
-                      <ImageView android:id="@+id/btnPlayerMenu" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_more" />
+                  <LinearLayout android:id="@+id/topControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:background="@android:color/transparent" android:layout_marginHorizontal="0dp" android:layout_marginTop="8dp" android:paddingHorizontal="16dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+                      <ImageView android:id="@+id/btnPlayerBack" android:layout_width="34dp" android:layout_height="34dp" android:padding="5dp" android:src="@drawable/ic_back" />
+                      <TextView android:id="@+id/tvPlayerTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp" android:layout_weight="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="2" android:shadowColor="#AA000000" android:shadowRadius="4" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                      <ImageView android:id="@+id/btnAudioTrack" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="4dp" android:padding="7dp" android:src="@drawable/ic_audio" />
+                      <ImageView android:id="@+id/btnSubtitles" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="4dp" android:padding="7dp" android:src="@drawable/ic_sub" />
+                      <TextView android:id="@+id/btnHwSw" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="4dp" android:gravity="center" android:paddingHorizontal="6dp" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="HW" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
+                      <ImageView android:id="@+id/btnPlayerMenu" android:layout_width="32dp" android:layout_height="32dp" android:padding="5dp" android:src="@drawable/ic_more" />
                   </LinearLayout>
           
-                  <LinearLayout android:id="@+id/quickActionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/topControls" android:layout_marginStart="14dp" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                  <LinearLayout android:id="@+id/quickActionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/topControls" android:layout_marginStart="18dp" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal">
                       <LinearLayout android:id="@+id/collapsiblePills" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                          <ImageView android:id="@+id/btnEqualizer" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_eq" />
-                          <TextView android:id="@+id/btnSpeed" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_pill_circle" android:gravity="center" android:text="1X" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
-                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_screenshot" />
-                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_headphone" />
-                          <ImageView android:id="@+id/btnRotate" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginEnd="10dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_rotate" />
+                          <ImageView android:id="@+id/btnEqualizer" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_eq" />
+                          <TextView android:id="@+id/btnSpeed" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_pill_circle" android:gravity="center" android:text="1X" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_screenshot" />
+                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_headphone" />
+                          <ImageView android:id="@+id/btnRotate" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_rotate" />
                       </LinearLayout>
-                      <ImageView android:id="@+id/btnCollapsePills" android:layout_width="30dp" android:layout_height="30dp" android:background="@drawable/bg_pill_circle" android:padding="5dp" android:src="@drawable/ic_chevron_right" />
+                      <ImageView android:id="@+id/btnCollapsePills" android:layout_width="26dp" android:layout_height="26dp" android:background="@drawable/bg_pill_circle" android:padding="5dp" android:src="@drawable/ic_chevron_right" />
                   </LinearLayout>
           
-                  <LinearLayout android:id="@+id/bottomControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:background="@drawable/bg_player_toolbar" android:layout_marginHorizontal="10dp" android:layout_marginBottom="8dp" android:paddingHorizontal="12dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+                  <LinearLayout android:id="@+id/bottomControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:background="@android:color/transparent" android:layout_marginHorizontal="0dp" android:layout_marginBottom="8dp" android:paddingHorizontal="20dp" android:paddingTop="4dp" android:paddingBottom="4dp">
                       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                          <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="14sp" />
+                          <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" />
                           <SeekBar android:id="@+id/seekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:progressDrawable="@drawable/seek_progress" android:splitTrack="false" android:thumb="@drawable/seek_thumb" />
-                          <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="14sp" />
+                          <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" />
                       </LinearLayout>
           
-                      <RelativeLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="4dp">
+                      <RelativeLayout android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="2dp">
                           <ImageView android:id="@+id/btnLockScreen" android:layout_width="36dp" android:layout_height="36dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:padding="6dp" android:src="@drawable/ic_unlock" />
                           <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:gravity="center_vertical" android:orientation="horizontal">
-                              <ImageView android:id="@+id/btnPrevVideo" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginEnd="28dp" android:padding="6dp" android:src="@drawable/ic_prev" />
-                              <ImageView android:id="@+id/btnPlayPause" android:layout_width="50dp" android:layout_height="50dp" android:padding="4dp" android:src="@drawable/ic_pause" />
-                              <ImageView android:id="@+id/btnNextVideo" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginStart="28dp" android:padding="6dp" android:src="@drawable/ic_next" />
+                              <ImageView android:id="@+id/btnPrevVideo" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="34dp" android:padding="6dp" android:src="@drawable/ic_prev" />
+                              <ImageView android:id="@+id/btnPlayPause" android:layout_width="46dp" android:layout_height="46dp" android:padding="4dp" android:src="@drawable/ic_pause" />
+                              <ImageView android:id="@+id/btnNextVideo" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginStart="34dp" android:padding="6dp" android:src="@drawable/ic_next" />
                           </LinearLayout>
                           <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:orientation="horizontal">
-                              <ImageView android:id="@+id/btnRatio" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_ratio" />
-                              <ImageView android:id="@+id/btnPip" android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_pip" />
+                              <ImageView android:id="@+id/btnRatio" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="8dp" android:padding="6dp" android:src="@drawable/ic_ratio" />
+                              <ImageView android:id="@+id/btnPip" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_pip" />
                           </LinearLayout>
                       </RelativeLayout>
                   </LinearLayout>
@@ -614,9 +615,9 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/nexaplay/video/MediaModels.java
           package com.nexaplay.video;
-
+          
           import java.util.ArrayList;
-
+          
           class VideoItem {
               public String id;
               public String title;
@@ -631,17 +632,17 @@ jobs:
               public boolean isVaultItem;
               public boolean isNetworkItem;
               public String vaultFileName;
-
+          
               public boolean isAbove1080p() { return width > 1920 || height > 1080; }
               public boolean isNew() { return dateAdded >= (System.currentTimeMillis() / 1000L) - 604800L; }
           }
-
+          
           class FolderItem {
               public String name;
               public ArrayList<VideoItem> videos = new ArrayList<>();
               public FolderItem(String name) { this.name = name; }
           }
-
+          
           class PlaylistHolder {
               public static ArrayList<VideoItem> currentList = new ArrayList<>();
               public static int currentIndex = 0;
@@ -650,17 +651,17 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/nexaplay/video/PrefsManager.java
           package com.nexaplay.video;
-
+          
           import android.content.Context;
           import android.content.SharedPreferences;
           import java.util.HashSet;
           import java.util.Set;
-
+          
           public class PrefsManager {
               private final SharedPreferences p;
               public PrefsManager(Context ctx) { p = ctx.getApplicationContext().getSharedPreferences("nexa_cfg", Context.MODE_PRIVATE); }
               public SharedPreferences raw() { return p; }
-
+          
               public int getThemeMode() { return p.getInt("theme_mode", 2); } // 0=System,1=Light,2=Dark
               public void setThemeMode(int v) { p.edit().putInt("theme_mode", v).apply(); }
               public float getDefaultSpeed() { return p.getFloat("def_speed", 1.0f); }
@@ -689,10 +690,10 @@ jobs:
               public boolean isShowHidden() { return p.getBoolean("show_hidden", false); }
               public boolean isShowExt() { return p.getBoolean("show_ext", true); }
               public int getDefaultSleepMin() { return p.getInt("sleep_min", 0); }
-
+          
               public void savePosition(String path, long pos) { p.edit().putLong("pos_" + path.hashCode(), pos).apply(); }
               public long getPosition(String path) { return p.getLong("pos_" + path.hashCode(), 0); }
-
+          
               public Set<String> getFavorites() { return new HashSet<>(p.getStringSet("favs", new HashSet<>())); }
               public void toggleFavorite(String path) {
                   Set<String> s = getFavorites();
@@ -700,14 +701,14 @@ jobs:
                   p.edit().putStringSet("favs", s).apply();
               }
               public boolean isFavorite(String path) { return getFavorites().contains(path); }
-
+          
               public Set<String> getExcludedFolders() { return new HashSet<>(p.getStringSet("excluded", new HashSet<>())); }
               public void excludeFolder(String name) {
                   Set<String> s = getExcludedFolders();
                   s.add(name);
                   p.edit().putStringSet("excluded", s).apply();
               }
-
+          
               public void addHistory(String path) {
                   String cur = p.getString("history", "");
                   StringBuilder sb = new StringBuilder(path);
@@ -724,7 +725,7 @@ jobs:
                   String cur = p.getString("history", "");
                   return cur.isEmpty() ? new String[0] : cur.split("\\|\\|");
               }
-
+          
               public void resetAll() { p.edit().clear().apply(); }
           }
           EOF
@@ -1204,6 +1205,7 @@ jobs:
           import android.view.View;
           import android.widget.Button;
           import android.widget.FrameLayout;
+          import android.widget.ImageView;
           import android.widget.LinearLayout;
           import android.widget.ScrollView;
           import android.widget.TextView;
@@ -1233,8 +1235,8 @@ jobs:
               private int dp(float n) { return (int)(n * getResources().getDisplayMetrics().density + .5f); }
               private GradientDrawable bg(int color, int radius) { GradientDrawable d = new GradientDrawable(); d.setColor(color); d.setCornerRadius(dp(radius)); return d; }
               private void base(String title, String subtitle) {
-                  root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.BLACK); root.setPadding(dp(22), dp(24), dp(22), dp(20));
-                  TextView heading = text(title, 27, Color.WHITE, true); root.addView(heading);
+                  root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.BLACK); root.setPadding(dp(18), dp(18), dp(18), dp(14));
+                  TextView heading = text(title, 22, Color.WHITE, true); root.addView(heading);
                   if (subtitle != null) { TextView sub = text(subtitle, 14, 0xFFAAAAAA, false); LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1,-2); sp.topMargin=dp(9); root.addView(sub,sp); }
                   setContentView(root);
               }
@@ -1242,7 +1244,7 @@ jobs:
               private void showPin(String step) {
                   mode = step; entered = ""; base(step.equals("create") ? "Create Vault PIN" : step.equals("confirm") ? "Confirm Vault PIN" : "Unlock Vault", step.equals("create") ? "Create a six-digit PIN to encrypt and protect your private videos." : step.equals("confirm") ? "Enter the same six digits again to confirm your PIN." : "Enter your six-digit PIN to access your encrypted videos.");
                   LinearLayout dots = new LinearLayout(this); dots.setGravity(Gravity.CENTER); dots.setOrientation(LinearLayout.HORIZONTAL); LinearLayout.LayoutParams dpms = new LinearLayout.LayoutParams(-1, dp(76)); dpms.topMargin=dp(30); root.addView(dots,dpms);
-                  for (int i=0;i<6;i++) { TextView dot=text("",24,Color.WHITE,true); dot.setGravity(Gravity.CENTER); dot.setBackground(bg(0xFF20242B,12)); LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(42),dp(52)); lp.setMargins(dp(5),0,dp(5),0); dots.addView(dot,lp); }
+                  for (int i=0;i<6;i++) { TextView dot=text("",24,Color.WHITE,true); dot.setGravity(Gravity.CENTER); dot.setBackground(bg(0xFF20242B,12)); LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(40),dp(48)); lp.setMargins(dp(5),0,dp(5),0); dots.addView(dot,lp); }
                   LinearLayout keypad = new LinearLayout(this); keypad.setOrientation(LinearLayout.VERTICAL); keypad.setGravity(Gravity.CENTER); LinearLayout.LayoutParams kp=new LinearLayout.LayoutParams(-1,0,1); kp.topMargin=dp(16); root.addView(keypad,kp);
                   String[][] keys={{"1","2","3"},{"4","5","6"},{"7","8","9"},{"⌫","0","Clear"}};
                   for(String[] row:keys){ LinearLayout r=new LinearLayout(this); r.setGravity(Gravity.CENTER); for(String key:row){ TextView b=text(key, key.length()>1?14:23,Color.WHITE,true); b.setGravity(Gravity.CENTER); b.setBackground(bg(0xFF171A20,40)); LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(58),1); lp.setMargins(dp(6),dp(5),dp(6),dp(5)); r.addView(b,lp); b.setOnClickListener(v->{ if(key.equals("⌫")){if(!entered.isEmpty())entered=entered.substring(0,entered.length()-1);} else if(key.equals("Clear")){entered="";} else if(entered.length()<6){entered+=key;} updateDots(dots); if(entered.length()==6) handlePin(); }); } keypad.addView(r); }
@@ -1251,16 +1253,19 @@ jobs:
               private void updateDots(LinearLayout dots){ for(int i=0;i<dots.getChildCount();i++){TextView t=(TextView)dots.getChildAt(i); t.setText(i<entered.length()?"●":""); t.setTextColor(0xFF64B5F6);} }
               private void handlePin(){ if(mode.equals("create")){firstPin=entered; showPin("confirm");} else if(mode.equals("confirm")){if(!firstPin.equals(entered)){Toast.makeText(this,"PINs do not match",Toast.LENGTH_SHORT).show();showPin("create");return;}vault.setPin(firstPin);showVault();} else {if(vault.verifyPin(entered))showVault();else{Toast.makeText(this,"Incorrect PIN",Toast.LENGTH_SHORT).show();showPin("unlock");}} }
           
-              private void showVault(){ base("Private Vault", "Your videos are encrypted on this device."); LinearLayout bar=new LinearLayout(this); bar.setGravity(Gravity.CENTER_VERTICAL); TextView count=text("Encrypted videos",15,0xFFBDBDBD,true); bar.addView(count,new LinearLayout.LayoutParams(0,-2,1)); TextView add=text("＋",32,Color.WHITE,true); add.setGravity(Gravity.CENTER); add.setBackground(bg(0xFF3288EA,40)); bar.addView(add,new LinearLayout.LayoutParams(dp(54),dp(54))); root.addView(bar); add.setOnClickListener(v->showFolders());
-                  ScrollView sc=new ScrollView(this); content=new LinearLayout(this); content.setOrientation(LinearLayout.VERTICAL); LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,0,1); cp.topMargin=dp(18); root.addView(sc,cp); sc.addView(content);
-                  ArrayList<VideoItem> videos=vault.getVaultVideos(); if(videos.isEmpty()) content.addView(text("Your Vault is empty\nTap + to browse folders and add videos.",16,0xFF888888,false));
-                  for(VideoItem item:videos){ TextView row=text("▣    "+item.title+"\n       AES-256 encrypted",16,Color.WHITE,false); row.setPadding(dp(12),dp(16),dp(12),dp(16)); row.setBackground(bg(0xFF151515,12)); LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(9); content.addView(row,lp); row.setOnClickListener(v->{PlaylistHolder.currentList=new ArrayList<>();PlaylistHolder.currentList.add(item);PlaylistHolder.currentIndex=0;startActivity(new android.content.Intent(this,PlayerActivity.class));}); }
+              private void showVault(){
+                  base("Private Vault", null);
+                  FrameLayout area=new FrameLayout(this); root.addView(area,new LinearLayout.LayoutParams(-1,0,1));
+                  ScrollView sc=new ScrollView(this); content=new LinearLayout(this); content.setOrientation(LinearLayout.VERTICAL); area.addView(sc,new FrameLayout.LayoutParams(-1,-1)); sc.addView(content);
+                  ArrayList<VideoItem> videos=vault.getVaultVideos();
+                  for(VideoItem item:videos){ TextView row=text("▣    "+item.title,15,Color.WHITE,false); row.setPadding(dp(12),dp(13),dp(12),dp(13)); row.setBackground(bg(0xFF151515,10)); LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(7); content.addView(row,lp); row.setOnClickListener(v->{PlaylistHolder.currentList=new ArrayList<>();PlaylistHolder.currentList.add(item);PlaylistHolder.currentIndex=0;startActivity(new android.content.Intent(this,PlayerActivity.class));}); }
+                  TextView add=text("+",30,Color.WHITE,true); add.setGravity(Gravity.CENTER); add.setBackground(bg(0xFF3288EA,40)); FrameLayout.LayoutParams ap=new FrameLayout.LayoutParams(dp(52),dp(52),Gravity.BOTTOM|Gravity.END); ap.setMargins(0,0,dp(18),dp(18)); area.addView(add,ap); add.setOnClickListener(v->showFolders());
               }
           
               private ArrayList<MediaEntry> queryVideos(){ ArrayList<MediaEntry> out=new ArrayList<>(); String[] cols={MediaStore.Video.Media._ID,MediaStore.Video.Media.DISPLAY_NAME,MediaStore.Video.Media.DATA,MediaStore.Video.Media.SIZE,MediaStore.Video.Media.DURATION,MediaStore.Video.Media.BUCKET_DISPLAY_NAME}; try(Cursor c=getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI,cols,null,null,MediaStore.Video.Media.DATE_ADDED+" DESC")){if(c!=null)while(c.moveToNext()){MediaEntry e=new MediaEntry();e.id=c.getString(0);e.name=c.getString(1);e.path=c.getString(2);e.size=c.getLong(3);e.duration=c.getLong(4);e.folder=c.getString(5)==null?"Videos":c.getString(5);out.add(e);}}catch(Exception e){Toast.makeText(this,"Cannot read video library",Toast.LENGTH_SHORT).show();}return out;}
-              private void showFolders(){ currentFolder=null; ArrayList<MediaEntry> all=queryVideos(); LinkedHashMap<String,Integer> folders=new LinkedHashMap<>(); for(MediaEntry e:all)folders.put(e.folder,folders.containsKey(e.folder)?folders.get(e.folder)+1:1); base("Add videos", "Choose a folder from your video library."); addBack("Private Vault",this::showVault); ScrollView sc=new ScrollView(this); LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));sc.addView(list); for(Map.Entry<String,Integer> f:folders.entrySet()){TextView row=text("📁   "+f.getKey()+"\n       "+f.getValue()+" videos",18,Color.WHITE,false);row.setPadding(dp(12),dp(18),dp(12),dp(18));row.setBackground(bg(0xFF151515,12));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(8);list.addView(row,lp);row.setOnClickListener(v->showFolderVideos(f.getKey()));}}
+              private void showFolders(){ currentFolder=null; ArrayList<MediaEntry> all=queryVideos(); LinkedHashMap<String,Integer> folders=new LinkedHashMap<>(); for(MediaEntry e:all)folders.put(e.folder,folders.containsKey(e.folder)?folders.get(e.folder)+1:1); base("Folders", null); addBack("Private Vault",this::showVault); ScrollView sc=new ScrollView(this); LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));sc.addView(list); for(Map.Entry<String,Integer> f:folders.entrySet()){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(6),dp(7),dp(6),dp(7));ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.ic_folder);row.addView(icon,new LinearLayout.LayoutParams(dp(54),dp(40)));LinearLayout labels=new LinearLayout(this);labels.setOrientation(LinearLayout.VERTICAL);LinearLayout.LayoutParams tlp=new LinearLayout.LayoutParams(0,-2,1);tlp.leftMargin=dp(12);row.addView(labels,tlp);labels.addView(text(f.getKey(),15,Color.WHITE,false));TextView count=text(f.getValue()+" videos",12,0xFFB8BEC8,false);labels.addView(count);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(58));list.addView(row,lp);View divider=new View(this);divider.setBackgroundColor(0xFF202020);list.addView(divider,new LinearLayout.LayoutParams(-1,dp(1)));row.setOnClickListener(v->showFolderVideos(f.getKey()));}}
               private void addBack(String label,Runnable action){TextView back=text("‹   "+label,15,0xFF64B5F6,true);back.setPadding(0,dp(14),0,dp(14));root.addView(back);back.setOnClickListener(v->action.run());}
-              private void showFolderVideos(String folder){currentFolder=folder;folderVideos.clear();selected.clear();for(MediaEntry e:queryVideos())if(folder.equals(e.folder))folderVideos.add(e);base(folder,"Select videos to encrypt and add to Vault.");addBack("Folders",this::showFolders);ScrollView sc=new ScrollView(this);LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));sc.addView(list);for(MediaEntry e:folderVideos){TextView row=text("□    "+e.name,16,Color.WHITE,false);row.setPadding(dp(12),dp(16),dp(12),dp(16));row.setBackground(bg(0xFF151515,10));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(6);list.addView(row,lp);row.setOnClickListener(v->{if(selected.contains(e)){selected.remove(e);row.setText("□    "+e.name);}else{selected.add(e);row.setText("☑    "+e.name);} if(addSelectedButton!=null)addSelectedButton.setText("Encrypt selected videos ("+selected.size()+")"); });}addSelectedButton=new Button(this);addSelectedButton.setText("Encrypt selected videos (0)");root.addView(addSelectedButton,new LinearLayout.LayoutParams(-1,dp(54)));addSelectedButton.setOnClickListener(v->encryptSelected());}
+              private void showFolderVideos(String folder){currentFolder=folder;folderVideos.clear();selected.clear();for(MediaEntry e:queryVideos())if(folder.equals(e.folder))folderVideos.add(e);base(folder,null);addBack("Folders",this::showFolders);ScrollView sc=new ScrollView(this);LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));sc.addView(list);for(MediaEntry e:folderVideos){TextView row=text("□    "+e.name,14,Color.WHITE,false);row.setPadding(dp(12),dp(10),dp(12),dp(10));row.setBackgroundColor(Color.BLACK);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(44));list.addView(row,lp);View divider=new View(this);divider.setBackgroundColor(0xFF202020);list.addView(divider,new LinearLayout.LayoutParams(-1,dp(1)));row.setOnClickListener(v->{if(selected.contains(e)){selected.remove(e);row.setText("□    "+e.name);}else{selected.add(e);row.setText("☑    "+e.name);} if(addSelectedButton!=null)addSelectedButton.setText("Add selected videos ("+selected.size()+")"); });}addSelectedButton=new Button(this);addSelectedButton.setText("Add selected videos (0)");root.addView(addSelectedButton,new LinearLayout.LayoutParams(-1,dp(54)));addSelectedButton.setOnClickListener(v->encryptSelected());}
               private void encryptSelected(){
                   if(selected.isEmpty()){Toast.makeText(this,"Select at least one video",Toast.LENGTH_SHORT).show();return;}
                   final ArrayList<MediaEntry> batch=new ArrayList<>(selected);
@@ -1294,7 +1299,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/nexaplay/video/SettingsActivity.java
           package com.nexaplay.video;
-
+          
           import android.app.AlertDialog;
           import android.graphics.Color;
           import android.os.Bundle;
@@ -1308,25 +1313,25 @@ jobs:
           import android.widget.Toast;
           import androidx.appcompat.app.AppCompatActivity;
           import java.util.ArrayList;
-
+          
           public class SettingsActivity extends AppCompatActivity {
               private PrefsManager prefs;
               private LinearLayout container;
               private final ArrayList<View> rows = new ArrayList<>();
-
+          
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   setContentView(R.layout.activity_settings);
                   prefs = new PrefsManager(this);
                   container = findViewById(R.id.settingsContainer);
-
+          
                   findViewById(R.id.btnSettingsBack).setOnClickListener(v -> finish());
                   findViewById(R.id.btnResetSettings).setOnClickListener(v -> new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                       .setTitle("Reset Settings").setMessage("Restore all preferences to default?")
                       .setPositiveButton("Reset", (d, w) -> { prefs.resetAll(); buildRows(); Toast.makeText(this, "Reset complete", Toast.LENGTH_SHORT).show(); })
                       .setNegativeButton("Cancel", null).show());
-
+          
                   EditText et = findViewById(R.id.etSearchSettings);
                   et.addTextChangedListener(new TextWatcher() {
                       @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -1341,7 +1346,7 @@ jobs:
                   });
                   buildRows();
               }
-
+          
               private void buildRows() {
                   container.removeAllViews();
                   rows.clear();
@@ -1349,7 +1354,7 @@ jobs:
                   addChoice("Theme", new String[]{"System", "Light", "Dark (AMOLED)"}, prefs.getThemeMode(), i -> prefs.setThemeMode(i));
                   addInfo("App Version", "NexaPlay v2.1 (LibVLC • 1080p optimized)");
                   addInfo("Privacy Policy", "All videos & AES-256 Vault keys remain strictly on your device.");
-
+          
                   addHeader("Player & Gestures");
                   addSwitch("Resume Playback", "Continue from last position", prefs.isResumeEnabled(), v -> prefs.raw().edit().putBoolean("resume_play", v).apply());
                   addSwitch("Automatic Next Video", "Play next item when finished", prefs.isAutoNext(), v -> prefs.raw().edit().putBoolean("auto_next", v).apply());
@@ -1362,13 +1367,13 @@ jobs:
                   addSwitch("Volume Swipe (Right)", "Vertical right drag", prefs.isGestureVol(), v -> prefs.raw().edit().putBoolean("g_vol", v).apply());
                   addSwitch("Pinch to Zoom", "Scale video size", prefs.isGesturePinch(), v -> prefs.raw().edit().putBoolean("g_pinch", v).apply());
                   addSwitch("Long-Press Fast Speed", "Hold video for 2X speed", prefs.isGestureLongPress(), v -> prefs.raw().edit().putBoolean("g_long", v).apply());
-
+          
                   addHeader("Decoder & Audio");
                   addChoice("Default Decoder", new String[]{"Auto", "HW", "HW+", "SW"}, prefs.getDecoderMode(), i -> prefs.raw().edit().putInt("decoder_mode", i).apply());
                   addSwitch("Background Audio Playback", "Continue audio when minimized", prefs.isBgAudioDefault(), v -> prefs.raw().edit().putBoolean("bg_audio", v).apply());
                   addSwitch("Audio Focus Management", "Pause on other media", prefs.isAudioFocus(), v -> prefs.raw().edit().putBoolean("audio_focus", v).apply());
                   addSwitch("Mono Audio Output", "Combine stereo channels", prefs.isStereoMono(), v -> prefs.raw().edit().putBoolean("mono_audio", v).apply());
-
+          
                   addHeader("Subtitles & Library");
                   addSwitch("Auto-Load Subtitles", "Detect matching .srt/.ass files", prefs.isSubAutoLoad(), v -> prefs.raw().edit().putBoolean("sub_auto", v).apply());
                   addChoice("Subtitle Font Size", new String[]{"Small", "Medium", "Large", "Extra Large"}, idxOf(new int[]{14,20,26,32}, prefs.getSubSize()), i -> prefs.raw().edit().putInt("sub_size", new int[]{14,20,26,32}[i]).apply());
@@ -1376,15 +1381,15 @@ jobs:
                   addSwitch("Show Hidden Files", "Include dot-prefixed folders", prefs.isShowHidden(), v -> prefs.raw().edit().putBoolean("show_hidden", v).apply());
                   addSwitch("Show File Extensions", "Display .mp4 / .mkv", prefs.isShowExt(), v -> prefs.raw().edit().putBoolean("show_ext", v).apply());
               }
-
+          
               private int idxOf(int[] arr, int val) { for (int i = 0; i < arr.length; i++) if (arr[i] == val) return i; return 0; }
-
+          
               private void addHeader(String title) {
                   TextView tv = new TextView(this);
                   tv.setText(title); tv.setTextColor(0xFF64B5F6); tv.setTextSize(13); tv.setPadding(36, 28, 36, 8);
                   tv.setTag(title); container.addView(tv); rows.add(tv);
               }
-
+          
               private void addSwitch(String title, String sub, boolean def, java.util.function.Consumer<Boolean> onChange) {
                   LinearLayout row = new LinearLayout(this);
                   row.setOrientation(LinearLayout.HORIZONTAL); row.setPadding(36, 20, 36, 20);
@@ -1398,7 +1403,7 @@ jobs:
                   row.addView(col); row.addView(sw); row.setTag(title + " " + sub);
                   container.addView(row); rows.add(row);
               }
-
+          
               private void addChoice(String title, String[] opts, int cur, java.util.function.IntConsumer onPick) {
                   LinearLayout row = new LinearLayout(this);
                   row.setOrientation(LinearLayout.VERTICAL); row.setPadding(36, 20, 36, 20);
@@ -1409,7 +1414,7 @@ jobs:
                       .setTitle(title).setItems(opts, (d, w) -> { t2.setText(opts[w]); onPick.accept(w); }).show());
                   container.addView(row); rows.add(row);
               }
-
+          
               private void addInfo(String title, String sub) {
                   LinearLayout row = new LinearLayout(this);
                   row.setOrientation(LinearLayout.VERTICAL); row.setPadding(36, 18, 36, 18);
@@ -2400,28 +2405,43 @@ jobs:
               private void showTrackPanel(boolean audio, MediaPlayer.TrackDescription[] tracks) {
                   Dialog dialog = new Dialog(this);
                   LinearLayout panel = new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
-                  panel.setPadding(dp(20), dp(16), dp(20), dp(16)); panel.setBackgroundColor(0xF20A0A0A);
-                  TextView title = new TextView(this); title.setText(audio ? "Audio Track" : "Subtitles"); title.setTextColor(Color.WHITE); title.setTextSize(22); title.setTypeface(null, 1); panel.addView(title);
+                  panel.setPadding(dp(18), dp(14), dp(18), dp(14)); panel.setBackgroundColor(0xD9000000);
+                  TextView title = new TextView(this); title.setText(audio ? "Audio Track" : "Subtitles"); title.setTextColor(Color.WHITE); title.setTextSize(19); title.setTypeface(null, 1); panel.addView(title);
                   ScrollView scroll = new ScrollView(this); LinearLayout list = new LinearLayout(this); list.setOrientation(LinearLayout.VERTICAL); scroll.addView(list);
                   RadioGroup group = new RadioGroup(this); group.setOrientation(RadioGroup.VERTICAL);
                   int selected = audio ? mMediaPlayer.getAudioTrack() : mMediaPlayer.getSpuTrack();
                   for (MediaPlayer.TrackDescription track : tracks) {
                       RadioButton rb = new RadioButton(this); String label = track.name == null || track.name.trim().isEmpty() ? (audio ? "Audio track" : "Subtitle") : track.name.trim();
-                      rb.setText(label); rb.setTextColor(Color.WHITE); rb.setTextSize(16); rb.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFF64B5F6)); rb.setTag(track.id); rb.setChecked(track.id == selected);
-                      group.addView(rb, new RadioGroup.LayoutParams(-1, dp(48)));
+                      rb.setText(label); rb.setTextColor(Color.WHITE); rb.setTextSize(14); rb.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFF64B5F6)); rb.setTag(track.id); rb.setChecked(track.id == selected);
+                      group.addView(rb, new RadioGroup.LayoutParams(-1, dp(42)));
                   }
-                  if (!audio) { RadioButton off = new RadioButton(this); off.setText("Disable"); off.setTextColor(Color.WHITE); off.setTextSize(16); off.setTag(-1); off.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFF64B5F6)); off.setChecked(selected == -1); group.addView(off, new RadioGroup.LayoutParams(-1, dp(48))); }
+                  if (!audio) { RadioButton off = new RadioButton(this); off.setText("Disable"); off.setTextColor(Color.WHITE); off.setTextSize(14); off.setTag(-1); off.setButtonTintList(android.content.res.ColorStateList.valueOf(0xFF64B5F6)); off.setChecked(selected == -1); group.addView(off, new RadioGroup.LayoutParams(-1, dp(42))); }
                   if (tracks.length == 0 && (audio || selected != -1)) { TextView empty = new TextView(this); empty.setText(audio ? "No selectable audio tracks in this video" : "No subtitle tracks in this video"); empty.setTextColor(0xFFAAAAAA); empty.setTextSize(15); empty.setPadding(0, dp(18), 0, dp(18)); list.addView(empty); }
                   list.addView(group); panel.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
                   if (audio) {
-                      TextView settings = new TextView(this); settings.setText("Audio settings     ·     Delay / Volume boost"); settings.setTextColor(0xFFBBBBBB); settings.setTextSize(14); settings.setPadding(0, dp(16), 0, dp(8)); settings.setOnClickListener(v -> { dialog.dismiss(); showAudioToolsDialog(); }); panel.addView(settings);
+                      View divider = new View(this); divider.setBackgroundColor(0x66555555); panel.addView(divider, new LinearLayout.LayoutParams(-1, dp(1)));
+                      TextView section = new TextView(this); section.setText("Open"); section.setTextColor(Color.WHITE); section.setTextSize(14); section.setPadding(0, dp(12), 0, dp(4)); panel.addView(section);
+                      TextView settings = new TextView(this); settings.setText("Audio settings  ·  Delay / Volume boost"); settings.setTextColor(0xFFBBBBBB); settings.setTextSize(13); settings.setPadding(0, dp(8), 0, dp(8)); settings.setOnClickListener(v -> { dialog.dismiss(); showAudioToolsDialog(); }); panel.addView(settings);
                   } else {
                       TextView external = new TextView(this); external.setText("Load external subtitle"); external.setTextColor(0xFF64B5F6); external.setTextSize(15); external.setPadding(0, dp(14), 0, dp(8)); external.setOnClickListener(v -> { dialog.dismiss(); Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.addCategory(Intent.CATEGORY_OPENABLE); i.setType("*/*"); startActivityForResult(i, 202); }); panel.addView(external);
                       TextView sync = new TextView(this); sync.setText("Subtitle synchronization     ·     " + subDelayMs + " ms"); sync.setTextColor(0xFFBBBBBB); sync.setTextSize(14); sync.setPadding(0, dp(8), 0, dp(8)); sync.setOnClickListener(v -> { dialog.dismiss(); showSubtitleDelay(); }); panel.addView(sync);
                   }
                   group.setOnCheckedChangeListener((g, id) -> { View checked = g.findViewById(id); if (checked == null) return; Object tag = checked.getTag(); if (!(tag instanceof Integer)) return; int trackId = (Integer) tag; if (audio) mMediaPlayer.setAudioTrack(trackId); else mMediaPlayer.setSpuTrack(trackId); dialog.dismiss(); showHud((audio ? "Audio: " : "Subtitle: ") + ((RadioButton)checked).getText()); });
-                  dialog.setContentView(panel); Window w = dialog.getWindow(); if (w != null) { w.setBackgroundDrawableResource(android.R.color.transparent); w.setLayout((int)(getResources().getDisplayMetrics().widthPixels * .92f), (int)(getResources().getDisplayMetrics().heightPixels * .78f)); w.setGravity(Gravity.CENTER); w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND); WindowManager.LayoutParams lp = w.getAttributes(); lp.dimAmount = .62f; w.setAttributes(lp); }
-                  dialog.show(); if (w != null) w.setLayout((int)(getResources().getDisplayMetrics().widthPixels * .92f), (int)(getResources().getDisplayMetrics().heightPixels * .78f));
+                  // The reference design uses a tall side sheet in landscape and a centered sheet in portrait.
+                  dialog.setContentView(panel);
+                  Window w = dialog.getWindow();
+                  boolean landscape = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+                  int panelWidth = landscape ? (int)(getResources().getDisplayMetrics().widthPixels * .48f) : (int)(getResources().getDisplayMetrics().widthPixels * .94f);
+                  int panelHeight = landscape ? -1 : (int)(getResources().getDisplayMetrics().heightPixels * .78f);
+                  if (w != null) {
+                      w.setBackgroundDrawableResource(android.R.color.transparent);
+                      w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+                      WindowManager.LayoutParams lp = w.getAttributes(); lp.dimAmount = .42f; w.setAttributes(lp);
+                      w.setGravity(landscape ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
+                  }
+                  dialog.show();
+                  if (w != null) { w.setLayout(panelWidth, panelHeight); w.setBackgroundDrawableResource(android.R.color.transparent); }
+                  panel.setBackgroundColor(0xE6000000);
               }
           
               private int dp(int value) { return (int)(value * getResources().getDisplayMetrics().density + .5f); }
