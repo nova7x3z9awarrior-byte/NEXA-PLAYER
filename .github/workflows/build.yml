@@ -89,7 +89,6 @@ jobs:
               <uses-permission android:name="android.permission.USE_BIOMETRIC" />
           
               <application
-                  android:name=".NexaPlayApp"
                   android:allowBackup="false"
                   android:icon="@drawable/ic_logo"
                   android:label="NexaPlay"
