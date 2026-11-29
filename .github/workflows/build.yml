@@ -2136,46 +2136,8 @@ jobs:
           }
           EOF
 
-      }
-
-              private void showHud(String t) {
-                  tvGestureHud.setText(t); tvGestureHud.setVisibility(View.VISIBLE);
-                  handler.postDelayed(() -> tvGestureHud.setVisibility(View.GONE), 900);
-              }
-
-              private void scheduleHide() { handler.removeCallbacks(hideRun); handler.postDelayed(hideRun, prefs.getAutoHideMs()); }
-              private String fmt(long ms) {
-                  if (ms <= 0) return "00:00";
-                  long s = ms / 1000, hr = s / 3600, m = (s % 3600) / 60, sc = s % 60;
-                  return hr > 0 ? String.format(Locale.US, "%d:%02d:%02d", hr, m, sc) : String.format(Locale.US, "%02d:%02d", m, sc);
-              }
-
-              private void saveCurrentPos() {
-                  if (mMediaPlayer != null && PlaylistHolder.currentList != null && PlaylistHolder.currentIndex < PlaylistHolder.currentList.size()) {
-                      VideoItem vi = PlaylistHolder.currentList.get(PlaylistHolder.currentIndex);
-                      if (!vi.isVaultItem && !vi.isNetworkItem) prefs.savePosition(vi.path, mMediaPlayer.getTime());
-                  }
-              }
-
-              private void cleanupTemp() { if (tempVaultFile != null && tempVaultFile.exists()) tempVaultFile.delete(); tempVaultFile = null; }
-
-              @Override protected void onPause() {
-                  super.onPause(); saveCurrentPos();
-                  boolean pip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode();
-                  if (!isBgPlay && !pip && mMediaPlayer != null && mMediaPlayer.isPlaying()) mMediaPlayer.pause();
-              }
-
-              @Override protected void onDestroy() {
-                  super.onDestroy(); handler.removeCallbacksAndMessages(null); saveCurrentPos();
-                  if (mMediaPlayer != null) { mMediaPlayer.stop(); mMediaPlayer.detachViews(); mMediaPlayer.release(); }
-                  if (mLibVLC != null) mLibVLC.release();
-                  cleanupTemp();
-              }
-          }
-          EOF
-
-     - name: Set up JDK 17
-        uses: actions/setup-java@v5
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -2186,34 +2148,29 @@ jobs:
           gradle-version: '8.7'
 
       - name: Accept Android Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+        shell: bash
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Build Optimized Release APK
         shell: bash
-        run: |
-          echo "Checking project directory..."
-          pwd
-          ls -la
-          gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon --stacktrace
 
-      - name: Find and Package APK
+      - name: Package APK and ZIP
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p dist
 
-          echo "Searching for APK..."
-          APK=$(find . -type f -path "*/build/outputs/apk/release/*.apk" | head -n 1)
-
-          if [ -z "$APK" ]; then
-            echo "ERROR: No release APK found."
-            find . -type f -name "*.apk" -print || true
+          APK="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK" ]; then
+            echo "Expected APK not found: $APK"
+            echo "Searching for generated APK files..."
+            find . -type f -name '*.apk' -print || true
             exit 1
           fi
 
           cp "$APK" dist/NexaPlay-2.1.apk
-
-          cd dist
-          zip -j NexaPlay-2.1-Release.zip NexaPlay-2.1.apk
+          (cd dist && zip -q -j NexaPlay-2.1-Release.zip NexaPlay-2.1.apk)
 
       - name: Upload APK and ZIP
         uses: actions/upload-artifact@v4
