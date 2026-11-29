@@ -1,4 +1,4 @@
-name: Build NexaPlay Pro APK
+name: Build NexaPlay 2.1 (LibVLC 1080p)
 
 on:
   push:
@@ -32,6 +32,8 @@ jobs:
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           android.useAndroidX=true
           android.nonTransitiveRClass=true
+          org.gradle.caching=true
+          org.gradle.parallel=true
           EOF
 
           cat << 'EOF' > app/build.gradle
@@ -43,8 +45,16 @@ jobs:
                   applicationId "com.nexaplay.video"
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName "2.0"
+                  versionCode 2
+                  versionName "2.1"
+                  ndk { abiFilters 'arm64-v8a' }
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled true
+                      shrinkResources true
+                      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+                  }
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -56,28 +66,32 @@ jobs:
               implementation 'com.google.android.material:material:1.12.0'
               implementation 'androidx.recyclerview:recyclerview:1.3.2'
               implementation 'androidx.biometric:biometric:1.1.0'
-              implementation 'com.google.zxing:core:3.5.3'
               implementation 'org.videolan.android:libvlc-all:3.5.1'
           }
+          EOF
+
+          cat << 'EOF' > app/proguard-rules.pro
+          -keep class org.videolan.libvlc.** { *; }
+          -keep class org.videolan.medialibrary.** { *; }
+          -keepclasseswithmembernames class * { native <methods>; }
+          -dontwarn org.videolan.**
           EOF
 
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+              <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
               <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
               <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
               <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
               <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
               <application
                   android:allowBackup="false"
                   android:icon="@drawable/ic_logo"
                   android:label="NexaPlay"
-                  android:requestLegacyExternalStorage="true"
                   android:roundIcon="@drawable/ic_logo"
                   android:supportsRtl="true"
                   android:theme="@style/AppTheme"
@@ -92,6 +106,7 @@ jobs:
                   <activity
                       android:name=".PlayerActivity"
                       android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden"
+                      android:screenOrientation="unspecified"
                       android:exported="false"
                       android:launchMode="singleTask"
                       android:supportsPictureInPicture="true"
@@ -189,10 +204,6 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M12,17c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6h1.9c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2z"/></vector>
           EOF
 
-          cat << 'EOF' > app/src/main/res/drawable/ic_transfer.xml
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M6.99,11L3,15l3.99,4v-3H14v-2H6.99v-3zM21,9l-3.99,-4v3H10v2h7.01v3L21,9z"/></vector>
-          EOF
-
           cat << 'EOF' > app/src/main/res/drawable/ic_more.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM12,16c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z"/></vector>
           EOF
@@ -249,12 +260,15 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="22dp" android:height="22dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M19,7h-8v6h8V7zM21,3H3c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2zM21,19.01H3V4.98h18v14.03z"/></vector>
           EOF
 
+          cat << 'EOF' > app/src/main/res/drawable/ic_me.xml
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z"/></vector>
+          EOF
+
           cat << 'EOF' > app/src/main/res/menu/bottom_nav_menu.xml
           <?xml version="1.0" encoding="utf-8"?>
           <menu xmlns:android="http://schemas.android.com/apk/res/android">
               <item android:id="@+id/nav_local" android:icon="@drawable/ic_folder" android:title="Local" />
-              <item android:id="@+id/nav_vault" android:icon="@drawable/ic_vault" android:title="Vault" />
-              <item android:id="@+id/nav_transfer" android:icon="@drawable/ic_transfer" android:title="Transfer" />
+              <item android:id="@+id/nav_me" android:icon="@drawable/ic_me" android:title="Me" />
           </menu>
           EOF
 
@@ -270,7 +284,7 @@ jobs:
                   <ImageView android:id="@+id/btnViewToggle" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_grid" />
                   <ImageView android:id="@+id/btnSort" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_sort" />
                   <ImageView android:id="@+id/btnSearch" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_search" />
-                  <ImageView android:id="@+id/btnSettings" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_settings" />
+                  <ImageView android:id="@+id/btnSettings" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_settings" android:visibility="gone" />
               </LinearLayout>
 
               <HorizontalScrollView android:id="@+id/filterBar" android:layout_width="match_parent" android:layout_height="36dp" android:layout_below="@id/topBar" android:scrollbars="none">
@@ -297,12 +311,26 @@ jobs:
 
               <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/multiSelectBar" android:clipToPadding="false" android:paddingBottom="80dp" />
 
-              <LinearLayout android:id="@+id/transferPanel" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/topBar" android:background="#000000" android:gravity="center" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
-                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wi-Fi File Transfer" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
-                  <TextView android:id="@+id/tvTransferStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="Start server to send/receive videos via browser or QR" android:textColor="#AAAAAA" android:textSize="13sp" />
-                  <ImageView android:id="@+id/ivQrCode" android:layout_width="190dp" android:layout_height="190dp" android:layout_marginTop="16dp" android:background="#FFFFFF" android:padding="8dp" android:visibility="gone" />
-                  <TextView android:id="@+id/tvTransferUrl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="#64B5F6" android:textSize="15sp" android:textStyle="bold" />
-                  <Button android:id="@+id/btnToggleServer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:backgroundTint="#2979FF" android:text="Start Wi-Fi Transfer" android:textColor="#FFFFFF" />
+              <LinearLayout android:id="@+id/mePanel" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/topBar" android:layout_above="@id/bottomNav" android:background="#000000" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your NexaPlay" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Private media and app preferences" android:textColor="#888888" android:textSize="13sp" />
+                  <LinearLayout android:id="@+id/btnMeVault" android:layout_width="match_parent" android:layout_height="76dp" android:layout_marginTop="24dp" android:background="#151515" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+                      <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_vault" />
+                      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Private Vault" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Secure your private videos" android:textColor="#888888" android:textSize="12sp" />
+                      </LinearLayout>
+                      <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" />
+                  </LinearLayout>
+                  <LinearLayout android:id="@+id/btnMeSettings" android:layout_width="match_parent" android:layout_height="76dp" android:layout_marginTop="12dp" android:background="#151515" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+                      <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_settings" />
+                      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Playback, gestures and appearance" android:textColor="#888888" android:textSize="12sp" />
+                      </LinearLayout>
+                      <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_chevron_right" />
+                  </LinearLayout>
+                  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="NexaPlay v2.1 • On-device media player" android:textColor="#666666" android:textSize="12sp" />
               </LinearLayout>
 
               <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabResume" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@id/bottomNav" android:layout_alignParentEnd="true" android:layout_margin="16dp" android:src="@drawable/ic_play" app:backgroundTint="#2979FF" app:tint="#FFFFFF" />
@@ -334,7 +362,7 @@ jobs:
                   <TextView android:id="@+id/tvVideoTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:textColor="#FFFFFF" android:textSize="13sp" />
                   <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
                       <TextView android:id="@+id/tvBadgeSrt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:background="@drawable/bg_badge_srt" android:paddingHorizontal="4dp" android:text="SRT" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-                      <TextView android:id="@+id/tvBadge4k" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:background="@drawable/bg_badge_4k" android:paddingHorizontal="4dp" android:text="4K" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
+                      <TextView android:id="@+id/tvBadge4k" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:background="@drawable/bg_badge_4k" android:paddingHorizontal="4dp" android:text=">1080p" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
                       <TextView android:id="@+id/tvVideoMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#888888" android:textSize="11sp" />
                   </LinearLayout>
               </LinearLayout>
@@ -436,7 +464,7 @@ jobs:
               public boolean isNetworkItem;
               public String vaultFileName;
 
-              public boolean is4K() { return width >= 3800 || height >= 2100; }
+              public boolean isAbove1080p() { return width > 1920 || height > 1080; }
               public boolean isNew() { return dateAdded >= (System.currentTimeMillis() / 1000L) - 604800L; }
           }
 
@@ -539,53 +567,114 @@ jobs:
           import android.content.Context;
           import android.content.SharedPreferences;
           import android.util.Base64;
+          import android.security.keystore.KeyGenParameterSpec;
+          import android.security.keystore.KeyProperties;
           import org.json.JSONArray;
           import org.json.JSONObject;
           import java.io.File;
           import java.io.FileInputStream;
           import java.io.FileOutputStream;
+          import java.security.Key;
+          import java.security.KeyStore;
           import java.security.MessageDigest;
           import java.security.SecureRandom;
           import java.util.ArrayList;
+          import java.util.UUID;
           import javax.crypto.Cipher;
           import javax.crypto.CipherInputStream;
           import javax.crypto.CipherOutputStream;
+          import javax.crypto.KeyGenerator;
+          import javax.crypto.SecretKey;
+          import javax.crypto.SecretKeyFactory;
+          import javax.crypto.spec.GCMParameterSpec;
           import javax.crypto.spec.IvParameterSpec;
+          import javax.crypto.spec.PBEKeySpec;
           import javax.crypto.spec.SecretKeySpec;
 
           public class VaultManager {
               private static final String PREF = "nexa_vault_prefs";
+              private static final String KEY_ALIAS = "NexaPlayVaultAESGCMv2";
+              private static final byte[] MAGIC = new byte[]{'N','X','V','2'};
+              private static final int GCM_TAG_BITS = 128;
               private final Context context;
               private final SharedPreferences prefs;
 
               public VaultManager(Context ctx) {
-                  this.context = ctx.getApplicationContext();
-                  this.prefs = context.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+                  context = ctx.getApplicationContext();
+                  prefs = context.getSharedPreferences(PREF, Context.MODE_PRIVATE);
               }
 
               public boolean hasPin() { return prefs.contains("pin_hash"); }
-              public void setPin(String pin) { prefs.edit().putString("pin_hash", sha256(pin)).apply(); getOrCreateKey(); }
-              public boolean verifyPin(String pin) { return prefs.getString("pin_hash", "").equals(sha256(pin)); }
+
+              public void setPin(String pin) {
+                  byte[] salt = new byte[16];
+                  new SecureRandom().nextBytes(salt);
+                  prefs.edit().putString("pin_salt", Base64.encodeToString(salt, Base64.NO_WRAP))
+                      .putString("pin_hash", hashPin(pin, salt)).apply();
+                  getOrCreateGcmKey();
+              }
+
+              public boolean verifyPin(String pin) {
+                  String saltText = prefs.getString("pin_salt", null);
+                  if (saltText != null) {
+                      try {
+                          byte[] salt = Base64.decode(saltText, Base64.NO_WRAP);
+                          return constantTimeEquals(prefs.getString("pin_hash", ""), hashPin(pin, salt));
+                      } catch (Exception ignored) { return false; }
+                  }
+                  // Backward compatibility with v2.0 SHA-256 PIN hashes.
+                  boolean legacyOk = constantTimeEquals(prefs.getString("pin_hash", ""), sha256(pin));
+                  if (legacyOk) setPin(pin);
+                  return legacyOk;
+              }
+
+              private String hashPin(String pin, byte[] salt) {
+                  try {
+                      PBEKeySpec spec = new PBEKeySpec(pin.toCharArray(), salt, 120000, 256);
+                      byte[] out = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
+                      spec.clearPassword();
+                      return Base64.encodeToString(out, Base64.NO_WRAP);
+                  } catch (Exception e) { throw new IllegalStateException("PIN hashing unavailable", e); }
+              }
+
+              private boolean constantTimeEquals(String a, String b) {
+                  return MessageDigest.isEqual(a.getBytes(java.nio.charset.StandardCharsets.UTF_8), b.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+              }
 
               private String sha256(String in) {
                   try {
                       byte[] b = MessageDigest.getInstance("SHA-256").digest(in.getBytes("UTF-8"));
                       StringBuilder sb = new StringBuilder();
-                      for (byte x : b) sb.append(String.format("%02x", x));
+                      for (byte x : b) sb.append(String.format(java.util.Locale.US, "%02x", x));
                       return sb.toString();
-                  } catch (Exception e) { return in; }
+                  } catch (Exception e) { return ""; }
               }
 
-              private byte[] getOrCreateKey() {
-                  String b64 = prefs.getString("aes_key", null);
-                  if (b64 == null) {
-                      byte[] k = new byte[32];
-                      new SecureRandom().nextBytes(k);
-                      b64 = Base64.encodeToString(k, Base64.NO_WRAP);
-                      prefs.edit().putString("aes_key", b64).apply();
-                      return k;
-                  }
-                  return Base64.decode(b64, Base64.NO_WRAP);
+              private SecretKey getOrCreateGcmKey() {
+                  try {
+                      KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                      ks.load(null);
+                      Key existing = ks.getKey(KEY_ALIAS, null);
+                      if (existing instanceof SecretKey) return (SecretKey) existing;
+                      KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+                      generator.init(new KeyGenParameterSpec.Builder(KEY_ALIAS,
+                          KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                          .setKeySize(256)
+                          .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                          .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                          .setRandomizedEncryptionRequired(true)
+                          .build());
+                      return generator.generateKey();
+                  } catch (Exception e) { throw new IllegalStateException("Secure Vault key unavailable", e); }
+              }
+
+              // Read-only compatibility key for Vault files encrypted by NexaPlay v2.0 (AES-CBC).
+              private SecretKey getLegacyKey() {
+                  try {
+                      String b64 = prefs.getString("aes_key", null);
+                      if (b64 == null) return null;
+                      return new SecretKeySpec(Base64.decode(b64, Base64.NO_WRAP), "AES");
+                  } catch (Exception e) { return null; }
               }
 
               private File getVaultDir() {
@@ -596,66 +685,103 @@ jobs:
 
               public boolean encryptIntoVault(VideoItem item) {
                   File src = new File(item.path);
-                  if (!src.exists()) return false;
-                  String encName = "v_" + System.currentTimeMillis() + ".nexa";
+                  if (!src.isFile()) return false;
+                  String encName = "v_" + UUID.randomUUID().toString().replace("-", "") + ".nexa";
                   File dst = new File(getVaultDir(), encName);
+                  File part = new File(getVaultDir(), encName + ".part");
                   try {
-                      byte[] iv = new byte[16];
-                      new SecureRandom().nextBytes(iv);
-                      Cipher c = Cipher.getInstance("AES/CBC/PKCS5Padding");
-                      c.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(getOrCreateKey(), "AES"), new IvParameterSpec(iv));
-                      FileInputStream fis = new FileInputStream(src);
-                      FileOutputStream fos = new FileOutputStream(dst);
-                      fos.write(iv);
-                      CipherOutputStream cos = new CipherOutputStream(fos, c);
-                      byte[] buf = new byte[65536];
-                      int n;
-                      while ((n = fis.read(buf)) != -1) cos.write(buf, 0, n);
-                      cos.close(); fis.close();
-                      saveMeta(item, encName);
-                      src.delete();
+                      Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                      cipher.init(Cipher.ENCRYPT_MODE, getOrCreateGcmKey());
+                      byte[] iv = cipher.getIV();
+                      try (FileInputStream fis = new FileInputStream(src);
+                           FileOutputStream fos = new FileOutputStream(part)) {
+                          fos.write(MAGIC);
+                          fos.write(iv.length);
+                          fos.write(iv);
+                          try (CipherOutputStream cos = new CipherOutputStream(fos, cipher)) {
+                              byte[] buffer = new byte[65536];
+                              int n;
+                              while ((n = fis.read(buffer)) != -1) cos.write(buffer, 0, n);
+                          }
+                      }
+                      if (!part.renameTo(dst)) throw new java.io.IOException("Could not finalize Vault file");
+                      if (!saveMeta(item, encName)) { dst.delete(); return false; }
+                      if (!src.delete()) {
+                          removeMeta(encName);
+                          dst.delete();
+                          return false;
+                      }
                       return true;
-                  } catch (Exception e) { if (dst.exists()) dst.delete(); return false; }
+                  } catch (Exception e) {
+                      part.delete();
+                      dst.delete();
+                      android.util.Log.e("NexaVault", "Vault encryption failed", e);
+                      return false;
+                  }
               }
 
               public File decryptToTemp(VideoItem item) {
                   File src = new File(getVaultDir(), item.vaultFileName);
-                  if (!src.exists()) return null;
-                  String ext = item.title.contains(".") ? item.title.substring(item.title.lastIndexOf('.')) : ".mp4";
-                  File temp = new File(context.getCacheDir(), "vault_play" + ext);
-                  if (temp.exists()) temp.delete();
-                  try {
-                      FileInputStream fis = new FileInputStream(src);
-                      byte[] iv = new byte[16];
-                      if (fis.read(iv) != 16) { fis.close(); return null; }
-                      Cipher c = Cipher.getInstance("AES/CBC/PKCS5Padding");
-                      c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(getOrCreateKey(), "AES"), new IvParameterSpec(iv));
-                      CipherInputStream cis = new CipherInputStream(fis, c);
-                      FileOutputStream fos = new FileOutputStream(temp);
-                      byte[] buf = new byte[65536];
-                      int n;
-                      while ((n = cis.read(buf)) != -1) fos.write(buf, 0, n);
-                      fos.close(); cis.close();
+                  if (!src.isFile()) return null;
+                  String ext = item.title != null && item.title.contains(".") ? item.title.substring(item.title.lastIndexOf('.')) : ".mp4";
+                  File temp = new File(context.getCacheDir(), "vault_play_" + UUID.randomUUID() + ext);
+                  try (FileInputStream fis = new FileInputStream(src)) {
+                      byte[] header = new byte[4];
+                      int got = fis.read(header);
+                      Cipher cipher;
+                      if (got == 4 && MessageDigest.isEqual(header, MAGIC)) {
+                          int ivLength = fis.read();
+                          if (ivLength < 12 || ivLength > 16) throw new java.io.IOException("Invalid Vault IV");
+                          byte[] iv = new byte[ivLength];
+                          if (fis.read(iv) != ivLength) throw new java.io.IOException("Truncated Vault file");
+                          cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                          cipher.init(Cipher.DECRYPT_MODE, getOrCreateGcmKey(), new GCMParameterSpec(GCM_TAG_BITS, iv));
+                      } else {
+                          // Legacy v2.0 files start with a 16-byte CBC IV and have no magic header.
+                          SecretKey legacyKey = getLegacyKey();
+                          if (legacyKey == null) throw new java.io.IOException("Legacy Vault key missing");
+                          byte[] iv = new byte[16];
+                          System.arraycopy(header, 0, iv, 0, Math.max(0, got));
+                          int offset = Math.max(0, got);
+                          while (offset < 16) { int n = fis.read(iv, offset, 16 - offset); if (n < 0) throw new java.io.IOException("Truncated legacy Vault file"); offset += n; }
+                          cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+                          cipher.init(Cipher.DECRYPT_MODE, legacyKey, new IvParameterSpec(iv));
+                      }
+                      try (CipherInputStream cis = new CipherInputStream(fis, cipher); FileOutputStream fos = new FileOutputStream(temp)) {
+                          byte[] buffer = new byte[65536];
+                          int n;
+                          while ((n = cis.read(buffer)) != -1) fos.write(buffer, 0, n);
+                      }
                       return temp;
-                  } catch (Exception e) { if (temp.exists()) temp.delete(); return null; }
+                  } catch (Exception e) {
+                      temp.delete();
+                      android.util.Log.e("NexaVault", "Vault decryption failed", e);
+                      return null;
+                  }
               }
 
               public boolean restoreFromVault(VideoItem item) {
-                  File src = new File(getVaultDir(), item.vaultFileName);
+                  File encrypted = new File(getVaultDir(), item.vaultFileName);
                   File temp = decryptToTemp(item);
                   if (temp == null) return false;
+                  File target = new File(item.path);
+                  File staging = new File(target.getParentFile(), target.getName() + ".nexatmp");
                   try {
-                      File dst = new File(item.path);
-                      if (dst.getParentFile() != null) dst.getParentFile().mkdirs();
-                      FileInputStream fis = new FileInputStream(temp);
-                      FileOutputStream fos = new FileOutputStream(dst);
-                      byte[] buf = new byte[65536];
-                      int n;
-                      while ((n = fis.read(buf)) != -1) fos.write(buf, 0, n);
-                      fos.close(); fis.close(); temp.delete(); src.delete();
+                      if (target.getParentFile() != null) target.getParentFile().mkdirs();
+                      try (FileInputStream fis = new FileInputStream(temp); FileOutputStream fos = new FileOutputStream(staging)) {
+                          byte[] buffer = new byte[65536]; int n;
+                          while ((n = fis.read(buffer)) != -1) fos.write(buffer, 0, n);
+                      }
+                      if (target.exists() && !target.delete()) throw new java.io.IOException("Cannot replace destination");
+                      if (!staging.renameTo(target)) throw new java.io.IOException("Cannot restore file");
+                      encrypted.delete();
                       removeMeta(item.vaultFileName);
                       return true;
-                  } catch (Exception e) { return false; }
+                  } catch (Exception e) {
+                      staging.delete();
+                      android.util.Log.e("NexaVault", "Vault restore failed", e);
+                      return false;
+                  } finally { temp.delete(); }
               }
 
               public void deleteVaultItem(VideoItem item) {
@@ -663,7 +789,7 @@ jobs:
                   removeMeta(item.vaultFileName);
               }
 
-              private void saveMeta(VideoItem item, String encName) {
+              private boolean saveMeta(VideoItem item, String encName) {
                   try {
                       JSONArray arr = new JSONArray(prefs.getString("vault_meta", "[]"));
                       JSONObject o = new JSONObject();
@@ -671,8 +797,9 @@ jobs:
                       o.put("size", item.size); o.put("date", System.currentTimeMillis() / 1000L);
                       o.put("width", item.width); o.put("height", item.height); o.put("vaultFile", encName);
                       arr.put(o);
-                      prefs.edit().putString("vault_meta", arr.toString()).apply();
-                  } catch (Exception ignored) {}
+                      prefs.edit().putString("vault_meta", arr.toString()).commit();
+                      return true;
+                  } catch (Exception e) { return false; }
               }
 
               private void removeMeta(String encName) {
@@ -682,7 +809,7 @@ jobs:
                       for (int i = 0; i < arr.length(); i++) {
                           if (!encName.equals(arr.getJSONObject(i).optString("vaultFile"))) next.put(arr.getJSONObject(i));
                       }
-                      prefs.edit().putString("vault_meta", next.toString()).apply();
+                      prefs.edit().putString("vault_meta", next.toString()).commit();
                   } catch (Exception ignored) {}
               }
 
@@ -698,7 +825,7 @@ jobs:
                           v.dateAdded = o.optLong("date"); v.width = o.optInt("width");
                           v.height = o.optInt("height"); v.vaultFileName = o.optString("vaultFile");
                           v.isVaultItem = true;
-                          list.add(v);
+                          if (new File(getVaultDir(), v.vaultFileName).isFile()) list.add(v);
                       }
                   } catch (Exception ignored) {}
                   return list;
@@ -763,9 +890,9 @@ jobs:
               private final HashSet<String> selectedPaths;
               private final boolean showExt;
               private final OnVideoAction listener;
-              private final ExecutorService exec = Executors.newFixedThreadPool(3);
+              private static final ExecutorService EXEC = Executors.newFixedThreadPool(2);
               private final Handler main = new Handler(Looper.getMainLooper());
-              private static final LruCache<String, Bitmap> cache = new LruCache<String, Bitmap>(20 * 1024 * 1024) {
+              private static final LruCache<String, Bitmap> cache = new LruCache<String, Bitmap>(10 * 1024 * 1024) {
                   @Override protected int sizeOf(String k, Bitmap v) { return v.getByteCount(); }
               };
 
@@ -783,7 +910,7 @@ jobs:
                   h.tvDuration.setText(fmt(item.duration));
                   h.tvBadgeNew.setVisibility(item.isNew() && !item.isVaultItem ? View.VISIBLE : View.GONE);
                   h.tvBadgeSrt.setVisibility(item.hasSrt ? View.VISIBLE : View.GONE);
-                  h.tvBadge4k.setVisibility(item.is4K() ? View.VISIBLE : View.GONE);
+                  h.tvBadge4k.setVisibility(item.isAbove1080p() ? View.VISIBLE : View.GONE);
                   long mb = Math.max(1, item.size / (1024 * 1024));
                   h.tvMeta.setText(item.isVaultItem ? "AES-256 Encrypted" : (item.width > 0 ? item.width + "x" + item.height + " • " : "") + mb + " MB");
                   h.root.setBackgroundColor(selectedPaths.contains(item.path) ? 0xFF1A2A44 : 0x00000000);
@@ -793,7 +920,7 @@ jobs:
                   if (!item.isVaultItem && !item.isNetworkItem) {
                       Bitmap cached = cache.get(item.path);
                       if (cached != null) h.ivThumb.setImageBitmap(cached);
-                      else exec.execute(() -> {
+                      else EXEC.execute(() -> {
                           Bitmap b = null;
                           try {
                               if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) b = ThumbnailUtils.createVideoThumbnail(new File(item.path), new Size(320, 180), null);
@@ -826,164 +953,6 @@ jobs:
                       tvTitle = v.findViewById(R.id.tvVideoTitle); tvDuration = v.findViewById(R.id.tvDuration); tvBadgeNew = v.findViewById(R.id.tvBadgeNew);
                       tvBadgeSrt = v.findViewById(R.id.tvBadgeSrt); tvBadge4k = v.findViewById(R.id.tvBadge4k); tvMeta = v.findViewById(R.id.tvVideoMeta);
                   }
-              }
-          }
-          EOF
-
-          cat << 'EOF' > app/src/main/java/com/nexaplay/video/WifiTransferServer.java
-          package com.nexaplay.video;
-
-          import android.graphics.Bitmap;
-          import android.os.Environment;
-          import com.google.zxing.BarcodeFormat;
-          import com.google.zxing.common.BitMatrix;
-          import com.google.zxing.qrcode.QRCodeWriter;
-          import java.io.BufferedInputStream;
-          import java.io.ByteArrayOutputStream;
-          import java.io.File;
-          import java.io.FileInputStream;
-          import java.io.FileOutputStream;
-          import java.io.InputStream;
-          import java.io.OutputStream;
-          import java.net.Inet4Address;
-          import java.net.InetAddress;
-          import java.net.NetworkInterface;
-          import java.net.ServerSocket;
-          import java.net.Socket;
-          import java.net.URLDecoder;
-          import java.util.ArrayList;
-          import java.util.Collections;
-
-          public class WifiTransferServer {
-              public interface StatusListener { void onStatus(String msg); }
-              private ServerSocket serverSocket;
-              private volatile boolean running = false;
-              private final ArrayList<VideoItem> videos;
-              private final StatusListener listener;
-
-              public WifiTransferServer(ArrayList<VideoItem> videos, StatusListener l) {
-                  this.videos = videos; this.listener = l;
-              }
-
-              public boolean isRunning() { return running; }
-
-              public String start() {
-                  try {
-                      serverSocket = new ServerSocket(8080);
-                      running = true;
-                      new Thread(() -> {
-                          while (running) {
-                              try {
-                                  Socket s = serverSocket.accept();
-                                  new Thread(() -> handle(s)).start();
-                              } catch (Exception ignored) {}
-                          }
-                      }).start();
-                      return "http://" + getLocalIp() + ":8080";
-                  } catch (Exception e) { return null; }
-              }
-
-              public void stop() {
-                  running = false;
-                  try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
-              }
-
-              private void handle(Socket s) {
-                  try {
-                      BufferedInputStream in = new BufferedInputStream(s.getInputStream());
-                      OutputStream out = s.getOutputStream();
-                      ByteArrayOutputStream headerBuf = new ByteArrayOutputStream();
-                      int prev = 0, cur, match = 0;
-                      while ((cur = in.read()) != -1) {
-                          headerBuf.write(cur);
-                          if ((match == 0 || match == 2) && cur == '\r') match++;
-                          else if ((match == 1 || match == 3) && cur == '\n') match++;
-                          else match = 0;
-                          if (match == 4) break;
-                      }
-                      String header = headerBuf.toString("UTF-8");
-                      String[] lines = header.split("\r\n");
-                      if (lines.length == 0) { s.close(); return; }
-                      String reqLine = lines[0];
-                      long contentLen = 0;
-                      for (String l : lines) {
-                          if (l.toLowerCase().startsWith("content-length:")) contentLen = Long.parseLong(l.substring(15).trim());
-                      }
-
-                      if (reqLine.startsWith("POST /upload")) {
-                          String name = "video_" + System.currentTimeMillis() + ".mp4";
-                          int q = reqLine.indexOf("name=");
-                          if (q > 0) {
-                              int sp = reqLine.indexOf(' ', q);
-                              name = URLDecoder.decode(reqLine.substring(q + 5, sp > 0 ? sp : reqLine.length()), "UTF-8");
-                          }
-                          File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "NexaPlay");
-                          if (!dir.exists()) dir.mkdirs();
-                          File dst = new File(dir, new File(name).getName());
-                          FileOutputStream fos = new FileOutputStream(dst);
-                          byte[] buf = new byte[32768];
-                          long read = 0;
-                          while (read < contentLen) {
-                              int n = in.read(buf, 0, (int) Math.min(buf.length, contentLen - read));
-                              if (n <= 0) break;
-                              fos.write(buf, 0, n);
-                              read += n;
-                              listener.onStatus("Receiving " + dst.getName() + " (" + (read * 100 / Math.max(1, contentLen)) + "%)");
-                          }
-                          fos.close();
-                          listener.onStatus("Received: " + dst.getName());
-                          byte[] resp = "OK".getBytes();
-                          out.write(("HTTP/1.1 200 OK\r\nContent-Length: " + resp.length + "\r\n\r\n").getBytes());
-                          out.write(resp);
-                      } else if (reqLine.startsWith("GET /dl?i=")) {
-                          int sp = reqLine.indexOf(' ', 10);
-                          int idx = Integer.parseInt(reqLine.substring(10, sp));
-                          if (idx >= 0 && idx < videos.size()) {
-                              File f = new File(videos.get(idx).path);
-                              out.write(("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment; filename=\"" + f.getName() + "\"\r\nContent-Length: " + f.length() + "\r\n\r\n").getBytes());
-                              FileInputStream fis = new FileInputStream(f);
-                              byte[] buf = new byte[32768];
-                              int n;
-                              while ((n = fis.read(buf)) != -1) out.write(buf, 0, n);
-                              fis.close();
-                          }
-                      } else {
-                          StringBuilder html = new StringBuilder("<html><body style='background:#000;color:#fff;font-family:sans-serif;padding:20px'><h2>NexaPlay Wi-Fi Transfer</h2>");
-                          html.append("<input type='file' id='f'><button onclick='up()'>Send to Phone</button><p id='st'></p>");
-                          html.append("<script>async function up(){let f=document.getElementById('f').files[0];if(!f)return;document.getElementById('st').innerText='Uploading...';await fetch('/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});document.getElementById('st').innerText='Done!';}</script><hr><h3>Download Videos</h3>");
-                          for (int i = 0; i < videos.size(); i++) {
-                              html.append("<div><a style='color:#64B5F6' href='/dl?i=").append(i).append("'>").append(videos.get(i).title).append("</a></div>");
-                          }
-                          html.append("</body></html>");
-                          byte[] b = html.toString().getBytes("UTF-8");
-                          out.write(("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: " + b.length + "\r\n\r\n").getBytes());
-                          out.write(b);
-                      }
-                      out.flush();
-                      s.close();
-                  } catch (Exception ignored) {}
-              }
-
-              public static Bitmap makeQr(String text) {
-                  try {
-                      BitMatrix bm = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 400, 400);
-                      Bitmap bmp = Bitmap.createBitmap(400, 400, Bitmap.Config.RGB_565);
-                      for (int x = 0; x < 400; x++)
-                          for (int y = 0; y < 400; y++)
-                              bmp.setPixel(x, y, bm.get(x, y) ? 0xFF000000 : 0xFFFFFFFF);
-                      return bmp;
-                  } catch (Exception e) { return null; }
-              }
-
-              private String getLocalIp() {
-                  try {
-                      for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
-                          for (InetAddress addr : Collections.list(ni.getInetAddresses())) {
-                              if (!addr.isLoopbackAddress() && addr instanceof Inet4Address) return addr.getHostAddress();
-                          }
-                      }
-                  } catch (Exception ignored) {}
-                  return "127.0.0.1";
               }
           }
           EOF
@@ -1043,13 +1012,13 @@ jobs:
                   rows.clear();
                   addHeader("General");
                   addChoice("Theme", new String[]{"System", "Light", "Dark (AMOLED)"}, prefs.getThemeMode(), i -> prefs.setThemeMode(i));
-                  addInfo("App Version", "NexaPlay v2.0 (LibVLC 4K Engine)");
+                  addInfo("App Version", "NexaPlay v2.1 (LibVLC • 1080p optimized)");
                   addInfo("Privacy Policy", "All videos & AES-256 Vault keys remain strictly on your device.");
 
                   addHeader("Player & Gestures");
                   addSwitch("Resume Playback", "Continue from last position", prefs.isResumeEnabled(), v -> prefs.raw().edit().putBoolean("resume_play", v).apply());
                   addSwitch("Automatic Next Video", "Play next item when finished", prefs.isAutoNext(), v -> prefs.raw().edit().putBoolean("auto_next", v).apply());
-                  addChoice("Seek Interval", new String[]{"5s", "10s", "15s", "30s"}, idxOf(new int[]{5,10,15,30}, prefs.getSeekSec()), i -> prefs.raw().edit().putInt("seek_sec", new int[]{5,10,15,30}[i]).apply());
+                  addChoice("Seek Interval", new String[]{"5s", "10s", "15s", "20s", "30s", "60s"}, idxOf(new int[]{5,10,15,20,30,60}, prefs.getSeekSec()), i -> prefs.raw().edit().putInt("seek_sec", new int[]{5,10,15,20,30,60}[i]).apply());
                   addChoice("Auto-Hide Controls", new String[]{"2s", "4s", "6s", "10s"}, idxOf(new int[]{2000,4000,6000,10000}, prefs.getAutoHideMs()), i -> prefs.raw().edit().putInt("autohide_ms", new int[]{2000,4000,6000,10000}[i]).apply());
                   addSwitch("Tap Show/Hide Controls", "Single tap overlay", prefs.isGestureTap(), v -> prefs.raw().edit().putBoolean("g_tap", v).apply());
                   addSwitch("Double-Tap Seek/Play", "Left/Center/Right actions", prefs.isGestureDblTap(), v -> prefs.raw().edit().putBoolean("g_dbl", v).apply());
@@ -1123,7 +1092,6 @@ jobs:
           import android.Manifest;
           import android.app.AlertDialog;
           import android.app.ProgressDialog;
-          import android.content.ContentUris;
           import android.content.Intent;
           import android.content.pm.PackageManager;
           import android.database.Cursor;
@@ -1161,20 +1129,27 @@ jobs:
           import java.util.HashSet;
           import java.util.LinkedHashMap;
           import java.util.Set;
+          import java.util.concurrent.ExecutorService;
+          import java.util.concurrent.Executors;
+          import android.os.Handler;
+          import android.os.Looper;
 
           public class MainActivity extends AppCompatActivity {
               private RecyclerView recyclerView;
-              private TextView tvTopTitle, tvEmpty, tvSelectedCount, tvTransferStatus, tvTransferUrl;
-              private ImageView btnBackMain, ivQrCode;
+              private TextView tvTopTitle, tvEmpty, tvSelectedCount;
+              private ImageView btnBackMain;
               private SearchView searchView;
-              private LinearLayout multiSelectBar, transferPanel;
+              private LinearLayout multiSelectBar, mePanel;
               private BottomNavigationView bottomNav;
               private FloatingActionButton fabResume;
               private View filterBar;
 
               private PrefsManager prefs;
               private VaultManager vaultManager;
-              private WifiTransferServer wifiServer;
+              private final ExecutorService scanExecutor = Executors.newSingleThreadExecutor();
+              private final Handler mainHandler = new Handler(Looper.getMainLooper());
+              private volatile boolean scanInProgress = false;
+              private boolean hasLoadedLibrary = false;
 
               private final ArrayList<FolderItem> allFolders = new ArrayList<>();
               private final ArrayList<VideoItem> allVideos = new ArrayList<>();
@@ -1184,7 +1159,7 @@ jobs:
 
               private FolderItem openFolder = null;
               private int category = 0; // 0=Folders,1=All,2=Recent,3=Favs
-              private int navMode = 0; // 0=Local,1=Vault,2=Transfer
+              private int navMode = 0; // 0=Local,1=Vault,2=Me
               private boolean vaultUnlocked = false;
               private int sortMode = 0;
               private boolean sortAsc = true;
@@ -1204,15 +1179,15 @@ jobs:
                   btnBackMain = findViewById(R.id.btnBackMain);
                   searchView = findViewById(R.id.searchView);
                   multiSelectBar = findViewById(R.id.multiSelectBar);
-                  transferPanel = findViewById(R.id.transferPanel);
-                  tvTransferStatus = findViewById(R.id.tvTransferStatus);
-                  tvTransferUrl = findViewById(R.id.tvTransferUrl);
-                  ivQrCode = findViewById(R.id.ivQrCode);
+                  mePanel = findViewById(R.id.mePanel);
                   bottomNav = findViewById(R.id.bottomNav);
                   fabResume = findViewById(R.id.fabResume);
                   filterBar = findViewById(R.id.filterBar);
 
-                  btnBackMain.setOnClickListener(v -> { openFolder = null; renderLocal(); });
+                  btnBackMain.setOnClickListener(v -> {
+                      if (navMode == 1) showMePanel();
+                      else { openFolder = null; renderLocal(); }
+                  });
                   findViewById(R.id.btnViewToggle).setOnClickListener(v -> {
                       prefs.setGridView(!prefs.isGridView());
                       updateLayoutManager();
@@ -1220,7 +1195,8 @@ jobs:
                   });
                   findViewById(R.id.btnSort).setOnClickListener(v -> showSortDialog());
                   findViewById(R.id.btnSearch).setOnClickListener(v -> searchView.setVisibility(searchView.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
-                  findViewById(R.id.btnSettings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+                  findViewById(R.id.btnMeSettings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+                  findViewById(R.id.btnMeVault).setOnClickListener(v -> openVaultFlow());
 
                   searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
                       @Override public boolean onQueryTextSubmit(String q) { filterList(q); return true; }
@@ -1229,14 +1205,12 @@ jobs:
 
                   setupCategoryTabs();
                   setupMultiSelect();
-                  setupTransfer();
                   fabResume.setOnClickListener(v -> resumeLast());
 
                   bottomNav.setOnItemSelectedListener(item -> {
                       int id = item.getItemId();
                       if (id == R.id.nav_local) { navMode = 0; openFolder = null; renderLocal(); return true; }
-                      if (id == R.id.nav_vault) { navMode = 1; openVaultFlow(); return true; }
-                      if (id == R.id.nav_transfer) { navMode = 2; showTransferPanel(); return true; }
+                      if (id == R.id.nav_me) { showMePanel(); return true; }
                       return false;
                   });
 
@@ -1287,54 +1261,27 @@ jobs:
                       }).setNegativeButton("Cancel", null).show());
               }
 
-              private void setupTransfer() {
-                  Button btn = findViewById(R.id.btnToggleServer);
-                  btn.setOnClickListener(v -> {
-                      if (wifiServer != null && wifiServer.isRunning()) {
-                          wifiServer.stop();
-                          btn.setText("Start Wi-Fi Transfer");
-                          ivQrCode.setVisibility(View.GONE);
-                          tvTransferUrl.setText("");
-                          tvTransferStatus.setText("Server stopped");
-                      } else {
-                          wifiServer = new WifiTransferServer(allVideos, msg -> runOnUiThread(() -> tvTransferStatus.setText(msg)));
-                          String url = wifiServer.start();
-                          if (url != null) {
-                              btn.setText("Stop Wi-Fi Transfer");
-                              tvTransferUrl.setText(url);
-                              ivQrCode.setImageBitmap(WifiTransferServer.makeQr(url));
-                              ivQrCode.setVisibility(View.VISIBLE);
-                              tvTransferStatus.setText("Scan QR or open URL in any browser on same Wi-Fi");
-                          } else {
-                              Toast.makeText(this, "Could not start server", Toast.LENGTH_SHORT).show();
-                          }
-                      }
-                  });
-              }
-
-              private void showTransferPanel() {
-                  transferPanel.setVisibility(View.VISIBLE);
-                  filterBar.setVisibility(View.GONE);
-                  recyclerView.setVisibility(View.GONE);
-                  fabResume.setVisibility(View.GONE);
-                  tvTopTitle.setText("Wi-Fi Transfer");
-                  btnBackMain.setVisibility(View.GONE);
-              }
-
-              @Override protected void onResume() { super.onResume(); if (hasPerm() && navMode == 0) loadVideos(); }
-              @Override protected void onDestroy() { super.onDestroy(); if (wifiServer != null) wifiServer.stop(); }
+              @Override protected void onResume() { super.onResume(); if (hasPerm() && navMode == 0 && !hasLoadedLibrary) loadVideos(); }
+              @Override protected void onDestroy() { super.onDestroy(); scanExecutor.shutdownNow(); }
 
               private boolean hasPerm() {
-                  return Build.VERSION.SDK_INT >= 33
-                      ? ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED
-                      : ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+                  if (Build.VERSION.SDK_INT >= 34) {
+                      return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED
+                          || ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED) == PackageManager.PERMISSION_GRANTED;
+                  }
+                  if (Build.VERSION.SDK_INT >= 33)
+                      return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_VIDEO) == PackageManager.PERMISSION_GRANTED;
+                  return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
               }
 
               private void checkPerms() {
                   if (!hasPerm()) {
-                      ActivityCompat.requestPermissions(this, Build.VERSION.SDK_INT >= 33
-                          ? new String[]{Manifest.permission.READ_MEDIA_VIDEO}
-                          : new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 101);
+                      String[] requested = Build.VERSION.SDK_INT >= 34
+                          ? new String[]{Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED}
+                          : Build.VERSION.SDK_INT >= 33
+                              ? new String[]{Manifest.permission.READ_MEDIA_VIDEO}
+                              : new String[]{Manifest.permission.READ_EXTERNAL_STORAGE};
+                      ActivityCompat.requestPermissions(this, requested, 101);
                   } else loadVideos();
               }
 
@@ -1344,45 +1291,59 @@ jobs:
               }
 
               private void loadVideos() {
-                  allFolders.clear(); allVideos.clear();
-                  LinkedHashMap<String, FolderItem> map = new LinkedHashMap<>();
-                  Set<String> excluded = prefs.getExcludedFolders();
-                  boolean showHidden = prefs.isShowHidden();
-                  String[] proj = {MediaStore.Video.Media._ID, MediaStore.Video.Media.DISPLAY_NAME, MediaStore.Video.Media.DATA,
-                      MediaStore.Video.Media.DURATION, MediaStore.Video.Media.SIZE, MediaStore.Video.Media.DATE_ADDED,
-                      MediaStore.Video.Media.BUCKET_DISPLAY_NAME, MediaStore.Video.Media.WIDTH, MediaStore.Video.Media.HEIGHT};
-                  Cursor c = getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, proj, null, null, MediaStore.Video.Media.DATE_ADDED + " DESC");
-                  if (c != null) {
-                      while (c.moveToNext()) {
-                          String path = c.getString(2);
-                          if (path == null) continue;
-                          File f = new File(path);
-                          if (!f.exists()) continue;
-                          String fn = c.getString(6) != null ? c.getString(6) : "Storage";
-                          if (excluded.contains(fn)) continue;
-                          if (!showHidden && (fn.startsWith(".") || f.getName().startsWith("."))) continue;
-
-                          VideoItem v = new VideoItem();
-                          v.id = c.getString(0); v.title = c.getString(1) != null ? c.getString(1) : f.getName();
-                          v.path = path; v.duration = c.getLong(3); v.size = c.getLong(4);
-                          v.dateAdded = c.getLong(5); v.folderName = fn;
-                          v.width = c.getInt(7); v.height = c.getInt(8);
-                          String base = path.contains(".") ? path.substring(0, path.lastIndexOf('.')) : path;
-                          v.hasSrt = new File(base + ".srt").exists() || new File(base + ".ass").exists();
-
-                          allVideos.add(v);
-                          FolderItem fi = map.get(fn);
-                          if (fi == null) { fi = new FolderItem(fn); map.put(fn, fi); }
-                          fi.videos.add(v);
-                      }
-                      c.close();
-                  }
-                  allFolders.addAll(map.values());
-                  if (navMode == 0) renderLocal();
+                  if (scanInProgress || isFinishing()) return;
+                  scanInProgress = true;
+                  tvEmpty.setText("Scanning videos…");
+                  tvEmpty.setVisibility(hasLoadedLibrary ? View.GONE : View.VISIBLE);
+                  scanExecutor.execute(() -> {
+                      ArrayList<VideoItem> scannedVideos = new ArrayList<>();
+                      LinkedHashMap<String, FolderItem> map = new LinkedHashMap<>();
+                      Set<String> excluded = prefs.getExcludedFolders();
+                      boolean showHidden = prefs.isShowHidden();
+                      String[] proj = {MediaStore.Video.Media._ID, MediaStore.Video.Media.DISPLAY_NAME, MediaStore.Video.Media.DATA,
+                          MediaStore.Video.Media.DURATION, MediaStore.Video.Media.SIZE, MediaStore.Video.Media.DATE_ADDED,
+                          MediaStore.Video.Media.BUCKET_DISPLAY_NAME, MediaStore.Video.Media.WIDTH, MediaStore.Video.Media.HEIGHT};
+                      Cursor c = null;
+                      try {
+                          c = getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, proj, null, null, MediaStore.Video.Media.DATE_ADDED + " DESC");
+                          if (c != null) while (c.moveToNext()) {
+                              String path = c.getString(2);
+                              if (path == null) continue;
+                              File f = new File(path);
+                              if (!f.exists()) continue;
+                              String fn = c.getString(6) != null ? c.getString(6) : "Storage";
+                              if (excluded.contains(fn) || (!showHidden && (fn.startsWith(".") || f.getName().startsWith(".")))) continue;
+                              VideoItem v = new VideoItem();
+                              v.id = c.getString(0); v.title = c.getString(1) != null ? c.getString(1) : f.getName();
+                              v.path = path; v.duration = c.getLong(3); v.size = c.getLong(4);
+                              v.dateAdded = c.getLong(5); v.folderName = fn; v.width = c.getInt(7); v.height = c.getInt(8);
+                              String base = path.contains(".") ? path.substring(0, path.lastIndexOf('.')) : path;
+                              v.hasSrt = new File(base + ".srt").exists() || new File(base + ".ass").exists();
+                              scannedVideos.add(v);
+                              FolderItem fi = map.get(fn);
+                              if (fi == null) { fi = new FolderItem(fn); map.put(fn, fi); }
+                              fi.videos.add(v);
+                          }
+                      } catch (Exception e) {
+                          android.util.Log.e("NexaPlay", "Media scan failed", e);
+                      } finally { if (c != null) c.close(); }
+                      ArrayList<FolderItem> scannedFolders = new ArrayList<>(map.values());
+                      mainHandler.post(() -> {
+                          scanInProgress = false;
+                          if (isFinishing() || isDestroyed()) return;
+                          allVideos.clear(); allVideos.addAll(scannedVideos);
+                          allFolders.clear(); allFolders.addAll(scannedFolders);
+                          hasLoadedLibrary = true;
+                          if (navMode == 0) renderLocal();
+                      });
+                  });
               }
 
               private void renderLocal() {
-                  transferPanel.setVisibility(View.GONE);
+                  mePanel.setVisibility(View.GONE);
+                  findViewById(R.id.btnViewToggle).setVisibility(View.VISIBLE);
+                  findViewById(R.id.btnSort).setVisibility(View.VISIBLE);
+                  findViewById(R.id.btnSearch).setVisibility(View.VISIBLE);
                   filterBar.setVisibility(View.VISIBLE);
                   recyclerView.setVisibility(View.VISIBLE);
                   fabResume.setVisibility(View.VISIBLE);
@@ -1427,6 +1388,22 @@ jobs:
                       for (VideoItem vi : allVideos) if (favs.contains(vi.path)) currentVideos.add(vi);
                       showVideoList();
                   }
+              }
+
+              private void showMePanel() {
+                  navMode = 2;
+                  findViewById(R.id.btnViewToggle).setVisibility(View.GONE);
+                  findViewById(R.id.btnSort).setVisibility(View.GONE);
+                  findViewById(R.id.btnSearch).setVisibility(View.GONE);
+                  mePanel.setVisibility(View.VISIBLE);
+                  filterBar.setVisibility(View.GONE);
+                  searchView.setVisibility(View.GONE);
+                  multiSelectBar.setVisibility(View.GONE);
+                  recyclerView.setVisibility(View.GONE);
+                  tvEmpty.setVisibility(View.GONE);
+                  fabResume.setVisibility(View.GONE);
+                  btnBackMain.setVisibility(View.GONE);
+                  tvTopTitle.setText("Me");
               }
 
               private void showVideoList() {
@@ -1513,7 +1490,6 @@ jobs:
                   if (!item.isVaultItem) {
                       pm.getMenu().add(0, 2, 1, prefs.isFavorite(item.path) ? "Remove Favorite" : "Add to Favorites");
                       pm.getMenu().add(0, 3, 2, "Move to Private Vault");
-                      pm.getMenu().add(0, 4, 3, "Share");
                       pm.getMenu().add(0, 5, 4, "Rename");
                       pm.getMenu().add(0, 6, 5, "Delete");
                   } else {
@@ -1528,10 +1504,6 @@ jobs:
                           if (!vaultManager.hasPin()) { Toast.makeText(this, "Set Vault PIN first", Toast.LENGTH_SHORT).show(); return true; }
                           ProgressDialog pd = ProgressDialog.show(this, "Encrypting", "AES-256 securing...", true, false);
                           new Thread(() -> { boolean ok = vaultManager.encryptIntoVault(item); runOnUiThread(() -> { pd.dismiss(); if (ok) loadVideos(); else promptAllFiles(); }); }).start();
-                      } else if (id == 4 && item.id != null) {
-                          Uri uri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, Long.parseLong(item.id));
-                          Intent sh = new Intent(Intent.ACTION_SEND); sh.setType("video/*"); sh.putExtra(Intent.EXTRA_STREAM, uri);
-                          startActivity(Intent.createChooser(sh, "Share Video"));
                       } else if (id == 5) renameVideo(item);
                       else if (id == 6) new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Delete").setMessage("Delete " + item.title + "?")
                           .setPositiveButton("Delete", (d, w) -> { if (new File(item.path).delete()) loadVideos(); else promptAllFiles(); }).setNegativeButton("Cancel", null).show();
@@ -1561,7 +1533,11 @@ jobs:
               }
 
               private void openVaultFlow() {
-                  transferPanel.setVisibility(View.GONE); filterBar.setVisibility(View.GONE);
+                  navMode = 1;
+                  findViewById(R.id.btnViewToggle).setVisibility(View.GONE);
+                  findViewById(R.id.btnSort).setVisibility(View.GONE);
+                  findViewById(R.id.btnSearch).setVisibility(View.GONE);
+                  mePanel.setVisibility(View.GONE); filterBar.setVisibility(View.GONE);
                   recyclerView.setVisibility(View.VISIBLE); fabResume.setVisibility(View.GONE);
                   if (vaultUnlocked) { renderVault(); return; }
                   if (vaultManager.hasPin() && BiometricManager.from(this).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK) == BiometricManager.BIOMETRIC_SUCCESS) {
@@ -1589,8 +1565,8 @@ jobs:
               }
 
               private void renderVault() {
-                  btnBackMain.setVisibility(View.GONE);
-                  tvTopTitle.setText("Private Vault (AES-256)");
+                  btnBackMain.setVisibility(View.VISIBLE);
+                  tvTopTitle.setText("Private Vault");
                   currentVideos.clear(); currentVideos.addAll(vaultManager.getVaultVideos());
                   sortVideos(currentVideos);
                   filteredVideos.clear(); filteredVideos.addAll(currentVideos);
@@ -1599,6 +1575,8 @@ jobs:
 
               @Override public void onBackPressed() {
                   if (!selectedPaths.isEmpty()) { selectedPaths.clear(); updateBatchBar(); }
+                  else if (navMode == 1) showMePanel();
+                  else if (navMode == 2) { navMode = 0; bottomNav.setSelectedItemId(R.id.nav_local); renderLocal(); }
                   else if (openFolder != null && navMode == 0) { openFolder = null; renderLocal(); }
                   else super.onBackPressed();
               }
@@ -1686,7 +1664,7 @@ jobs:
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+                  setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR);
                   setContentView(R.layout.activity_player);
                   hideSystemUI();
 
@@ -1757,6 +1735,9 @@ jobs:
                   if (PlaylistHolder.currentIndex < 0) PlaylistHolder.currentIndex = 0;
                   if (PlaylistHolder.currentIndex >= PlaylistHolder.currentList.size()) PlaylistHolder.currentIndex = 0;
                   VideoItem item = PlaylistHolder.currentList.get(PlaylistHolder.currentIndex);
+                  if (item.width > 0 && item.height > 0) {
+                      setRequestedOrientation(item.width >= item.height ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+                  } else setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR);
                   tvTitle.setText(item.title);
                   abPointA = -1; abPointB = -1;
                   cleanupTemp();
@@ -2169,11 +2150,11 @@ jobs:
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Build Optimized Release APK
+        run: gradle assembleRelease --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NexaPlay-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: NexaPlay-2.1-Release-APK
+          path: app/build/outputs/apk/release/app-release.apk
