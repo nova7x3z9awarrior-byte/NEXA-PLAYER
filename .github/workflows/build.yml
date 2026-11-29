@@ -2136,6 +2136,44 @@ jobs:
           }
           EOF
 
+      }
+
+              private void showHud(String t) {
+                  tvGestureHud.setText(t); tvGestureHud.setVisibility(View.VISIBLE);
+                  handler.postDelayed(() -> tvGestureHud.setVisibility(View.GONE), 900);
+              }
+
+              private void scheduleHide() { handler.removeCallbacks(hideRun); handler.postDelayed(hideRun, prefs.getAutoHideMs()); }
+              private String fmt(long ms) {
+                  if (ms <= 0) return "00:00";
+                  long s = ms / 1000, hr = s / 3600, m = (s % 3600) / 60, sc = s % 60;
+                  return hr > 0 ? String.format(Locale.US, "%d:%02d:%02d", hr, m, sc) : String.format(Locale.US, "%02d:%02d", m, sc);
+              }
+
+              private void saveCurrentPos() {
+                  if (mMediaPlayer != null && PlaylistHolder.currentList != null && PlaylistHolder.currentIndex < PlaylistHolder.currentList.size()) {
+                      VideoItem vi = PlaylistHolder.currentList.get(PlaylistHolder.currentIndex);
+                      if (!vi.isVaultItem && !vi.isNetworkItem) prefs.savePosition(vi.path, mMediaPlayer.getTime());
+                  }
+              }
+
+              private void cleanupTemp() { if (tempVaultFile != null && tempVaultFile.exists()) tempVaultFile.delete(); tempVaultFile = null; }
+
+              @Override protected void onPause() {
+                  super.onPause(); saveCurrentPos();
+                  boolean pip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && isInPictureInPictureMode();
+                  if (!isBgPlay && !pip && mMediaPlayer != null && mMediaPlayer.isPlaying()) mMediaPlayer.pause();
+              }
+
+              @Override protected void onDestroy() {
+                  super.onDestroy(); handler.removeCallbacksAndMessages(null); saveCurrentPos();
+                  if (mMediaPlayer != null) { mMediaPlayer.stop(); mMediaPlayer.detachViews(); mMediaPlayer.release(); }
+                  if (mLibVLC != null) mLibVLC.release();
+                  cleanupTemp();
+              }
+          }
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
