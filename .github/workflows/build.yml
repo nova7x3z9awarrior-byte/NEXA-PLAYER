@@ -277,8 +277,8 @@ jobs:
           <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
-
-              <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="10dp">
+          
+              <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="10dp">
                   <ImageView android:id="@+id/btnBackMain" android:layout_width="34dp" android:layout_height="34dp" android:padding="5dp" android:src="@drawable/ic_back" android:visibility="gone" />
                   <TextView android:id="@+id/tvTopTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="NexaPlay" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold" />
                   <ImageView android:id="@+id/btnViewToggle" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_grid" />
@@ -286,7 +286,7 @@ jobs:
                   <ImageView android:id="@+id/btnSearch" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_search" />
                   <ImageView android:id="@+id/btnSettings" android:layout_width="36dp" android:layout_height="36dp" android:padding="7dp" android:src="@drawable/ic_settings" android:visibility="gone" />
               </LinearLayout>
-
+          
               <HorizontalScrollView android:id="@+id/filterBar" android:layout_width="match_parent" android:layout_height="36dp" android:layout_below="@id/topBar" android:scrollbars="none">
                   <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
                       <TextView android:id="@+id/tabFolders" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginEnd="8dp" android:background="@drawable/bg_badge_4k" android:gravity="center" android:paddingHorizontal="12dp" android:text="Folders" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
@@ -296,9 +296,9 @@ jobs:
                       <TextView android:id="@+id/tabNetwork" android:layout_width="wrap_content" android:layout_height="28dp" android:background="#1E1E1E" android:gravity="center" android:paddingHorizontal="12dp" android:text="Network URL" android:textColor="#CCCCCC" android:textSize="12sp" />
                   </LinearLayout>
               </HorizontalScrollView>
-
+          
               <androidx.appcompat.widget.SearchView android:id="@+id/searchView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/filterBar" android:background="#141414" android:visibility="gone" app:iconifiedByDefault="false" app:queryHint="Search videos..." />
-
+          
               <LinearLayout android:id="@+id/multiSelectBar" android:layout_width="match_parent" android:layout_height="44dp" android:layout_below="@id/searchView" android:background="#152238" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp" android:visibility="gone">
                   <TextView android:id="@+id/tvSelectedCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0 selected" android:textColor="#FFFFFF" android:textStyle="bold" />
                   <TextView android:id="@+id/btnBatchFav" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10dp" android:text="Fav" android:textColor="#64B5F6" android:textStyle="bold" />
@@ -306,11 +306,11 @@ jobs:
                   <TextView android:id="@+id/btnBatchDelete" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10dp" android:text="Delete" android:textColor="#FF5252" android:textStyle="bold" />
                   <TextView android:id="@+id/btnBatchCancel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8dp" android:text="X" android:textColor="#FFFFFF" />
               </LinearLayout>
-
+          
               <TextView android:id="@+id/tvEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:gravity="center" android:padding="24dp" android:text="No videos found" android:textColor="#888888" android:textSize="14sp" android:visibility="gone" />
-
-              <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/multiSelectBar" android:clipToPadding="false" android:paddingBottom="80dp" />
-
+          
+              <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNav" android:layout_below="@id/multiSelectBar" android:clipToPadding="false" android:paddingBottom="88dp" />
+          
               <LinearLayout android:id="@+id/mePanel" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/topBar" android:layout_above="@id/bottomNav" android:background="#000000" android:orientation="vertical" android:padding="20dp" android:visibility="gone">
                   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Your NexaPlay" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
                   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Private media and app preferences" android:textColor="#888888" android:textSize="13sp" />
@@ -332,10 +332,10 @@ jobs:
                   </LinearLayout>
                   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="NexaPlay v2.1 • On-device media player" android:textColor="#666666" android:textSize="12sp" />
               </LinearLayout>
-
+          
               <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabResume" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_above="@id/bottomNav" android:layout_alignParentEnd="true" android:layout_margin="16dp" android:src="@drawable/ic_play" app:backgroundTint="#2979FF" app:tint="#FFFFFF" />
-
-              <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="58dp" android:layout_alignParentBottom="true" android:background="#0A0A0A" app:itemIconTint="#64B5F6" app:itemTextColor="#FFFFFF" app:menu="@menu/bottom_nav_menu" />
+          
+              <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/bottomNav" android:layout_width="match_parent" android:layout_height="64dp" android:layout_alignParentBottom="true" android:background="#0A0A0A" app:itemIconTint="#64B5F6" app:itemTextColor="#FFFFFF" app:menu="@menu/bottom_nav_menu" />
           </RelativeLayout>
           EOF
 
@@ -352,21 +352,117 @@ jobs:
 
           cat << 'EOF' > app/src/main/res/layout/item_video.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/videoRowRoot" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="8dp">
-              <RelativeLayout android:layout_width="112dp" android:layout_height="64dp" android:background="#151515">
-                  <ImageView android:id="@+id/ivThumb" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
-                  <TextView android:id="@+id/tvBadgeNew" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:background="@drawable/bg_badge_new" android:paddingHorizontal="4dp" android:text="NEW" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" />
-                  <TextView android:id="@+id/tvDuration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentBottom="true" android:layout_margin="4dp" android:background="#AA000000" android:paddingHorizontal="4dp" android:text="00:00" android:textColor="#FFFFFF" android:textSize="10sp" />
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/videoRowRoot"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="?attr/selectableItemBackground"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingHorizontal="14dp"
+              android:paddingVertical="10dp">
+          
+              <RelativeLayout
+                  android:layout_width="128dp"
+                  android:layout_height="72dp"
+                  android:background="#171717">
+                  <ImageView
+                      android:id="@+id/ivThumb"
+                      android:layout_width="match_parent"
+                      android:layout_height="match_parent"
+                      android:scaleType="centerCrop" />
+                  <TextView
+                      android:id="@+id/tvBadgeNew"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_margin="5dp"
+                      android:background="@drawable/bg_badge_new"
+                      android:paddingHorizontal="5dp"
+                      android:paddingVertical="2dp"
+                      android:text="NEW"
+                      android:textColor="#FFFFFF"
+                      android:textSize="10sp"
+                      android:textStyle="bold" />
+                  <TextView
+                      android:id="@+id/tvDuration"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_alignParentEnd="true"
+                      android:layout_alignParentBottom="true"
+                      android:layout_margin="5dp"
+                      android:background="#CC000000"
+                      android:paddingHorizontal="5dp"
+                      android:paddingVertical="2dp"
+                      android:text="00:00"
+                      android:textColor="#FFFFFF"
+                      android:textSize="11sp" />
               </RelativeLayout>
-              <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
-                  <TextView android:id="@+id/tvVideoTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="2" android:textColor="#FFFFFF" android:textSize="13sp" />
-                  <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical" android:orientation="horizontal">
-                      <TextView android:id="@+id/tvBadgeSrt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:background="@drawable/bg_badge_srt" android:paddingHorizontal="4dp" android:text="SRT" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-                      <TextView android:id="@+id/tvBadge4k" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp" android:background="@drawable/bg_badge_4k" android:paddingHorizontal="4dp" android:text=">1080p" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:visibility="gone" />
-                      <TextView android:id="@+id/tvVideoMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#888888" android:textSize="11sp" />
+          
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical">
+                  <TextView
+                      android:id="@+id/tvVideoTitle"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:maxLines="3"
+                      android:textColor="#EAEAEA"
+                      android:textSize="14sp"
+                      android:lineSpacingExtra="1dp" />
+                  <LinearLayout
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="6dp"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal">
+                      <TextView
+                          android:id="@+id/tvBadgeSrt"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginEnd="6dp"
+                          android:background="@drawable/bg_badge_srt"
+                          android:paddingHorizontal="5dp"
+                          android:paddingVertical="2dp"
+                          android:text="SRT"
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                      <TextView
+                          android:id="@+id/tvBadge4k"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginEnd="6dp"
+                          android:background="@drawable/bg_badge_4k"
+                          android:paddingHorizontal="5dp"
+                          android:paddingVertical="2dp"
+                          android:text=">1080p"
+                          android:textColor="#FFFFFF"
+                          android:textSize="10sp"
+                          android:textStyle="bold"
+                          android:visibility="gone" />
+                      <TextView
+                          android:id="@+id/tvVideoMeta"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:ellipsize="end"
+                          android:maxLines="1"
+                          android:textColor="#8A8A8A"
+                          android:textSize="11sp" />
                   </LinearLayout>
               </LinearLayout>
-              <ImageView android:id="@+id/btnMoreVideo" android:layout_width="32dp" android:layout_height="32dp" android:padding="4dp" android:src="@drawable/ic_more" />
+          
+              <ImageView
+                  android:id="@+id/btnMoreVideo"
+                  android:layout_width="36dp"
+                  android:layout_height="40dp"
+                  android:padding="6dp"
+                  android:contentDescription="More video options"
+                  android:src="@drawable/ic_more" />
           </LinearLayout>
           EOF
 
@@ -374,49 +470,49 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000" android:keepScreenOn="true">
-
+          
               <org.videolan.libvlc.util.VLCVideoLayout android:id="@+id/vlcVideoLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="false" />
               <View android:id="@+id/touchOverlay" android:layout_width="match_parent" android:layout_height="match_parent" />
-
+          
               <TextView android:id="@+id/tvGestureHud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:background="#CC000000" android:paddingHorizontal="18dp" android:paddingVertical="10dp" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
               <TextView android:id="@+id/tvFastBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_marginTop="16dp" android:background="#CC000000" android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:text="2X Fast Play" android:textColor="#64B5F6" android:textSize="13sp" android:textStyle="bold" android:visibility="gone" />
-
+          
               <ImageView android:id="@+id/btnUnlock" android:layout_width="42dp" android:layout_height="42dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:layout_marginStart="18dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_vault" android:visibility="gone" />
-
+          
               <RelativeLayout android:id="@+id/controlsOverlay" android:layout_width="match_parent" android:layout_height="match_parent">
-
-                  <LinearLayout android:id="@+id/topControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingTop="12dp" android:paddingBottom="6dp">
+          
+                  <LinearLayout android:id="@+id/topControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="18dp" android:paddingTop="14dp" android:paddingBottom="6dp">
                       <ImageView android:id="@+id/btnPlayerBack" android:layout_width="36dp" android:layout_height="36dp" android:padding="6dp" android:src="@drawable/ic_back" />
-                      <TextView android:id="@+id/tvPlayerTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp" android:layout_weight="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="2" android:shadowColor="#AA000000" android:shadowRadius="4" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                      <TextView android:id="@+id/tvPlayerTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp" android:layout_weight="1" android:ellipsize="end" android:fontFamily="sans-serif-medium" android:maxLines="2" android:shadowColor="#AA000000" android:shadowRadius="4" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
                       <ImageView android:id="@+id/btnAudioTrack" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:padding="7dp" android:src="@drawable/ic_audio" />
                       <ImageView android:id="@+id/btnSubtitles" android:layout_width="36dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:padding="7dp" android:src="@drawable/ic_sub" />
                       <TextView android:id="@+id/btnHwSw" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginEnd="4dp" android:gravity="center" android:paddingHorizontal="6dp" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="HW" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
                       <ImageView android:id="@+id/btnPlayerMenu" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_more" />
                   </LinearLayout>
-
+          
                   <LinearLayout android:id="@+id/quickActionRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/topControls" android:layout_marginStart="20dp" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
                       <LinearLayout android:id="@+id/collapsiblePills" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                          <ImageView android:id="@+id/btnEqualizer" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_eq" />
-                          <TextView android:id="@+id/btnSpeed" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:gravity="center" android:text="1X" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" />
-                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_screenshot" />
-                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_headphone" />
-                          <ImageView android:id="@+id/btnRotate" android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_rotate" />
+                          <ImageView android:id="@+id/btnEqualizer" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_eq" />
+                          <TextView android:id="@+id/btnSpeed" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:gravity="center" android:text="1X" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
+                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_screenshot" />
+                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_headphone" />
+                          <ImageView android:id="@+id/btnRotate" android:layout_width="50dp" android:layout_height="50dp" android:layout_marginEnd="14dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_rotate" />
                       </LinearLayout>
-                      <ImageView android:id="@+id/btnCollapsePills" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/bg_pill_circle" android:padding="5dp" android:src="@drawable/ic_chevron_right" />
+                      <ImageView android:id="@+id/btnCollapsePills" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_pill_circle" android:padding="5dp" android:src="@drawable/ic_chevron_right" />
                   </LinearLayout>
-
+          
                   <LinearLayout android:id="@+id/bottomControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingBottom="10dp">
                       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                          <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" />
+                          <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="14sp" />
                           <SeekBar android:id="@+id/seekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:progressDrawable="@drawable/seek_progress" android:splitTrack="false" android:thumb="@drawable/seek_thumb" />
-                          <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="12sp" />
+                          <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#AA000000" android:shadowRadius="4" android:text="00:00" android:textColor="#FFFFFF" android:textSize="14sp" />
                       </LinearLayout>
-
-                      <RelativeLayout android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="2dp">
+          
+                      <RelativeLayout android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="4dp">
                           <ImageView android:id="@+id/btnLockScreen" android:layout_width="36dp" android:layout_height="36dp" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:padding="6dp" android:src="@drawable/ic_unlock" />
                           <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:gravity="center_vertical" android:orientation="horizontal">
                               <ImageView android:id="@+id/btnPrevVideo" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginEnd="28dp" android:padding="6dp" android:src="@drawable/ic_prev" />
-                              <ImageView android:id="@+id/btnPlayPause" android:layout_width="46dp" android:layout_height="46dp" android:padding="4dp" android:src="@drawable/ic_pause" />
+                              <ImageView android:id="@+id/btnPlayPause" android:layout_width="50dp" android:layout_height="50dp" android:padding="4dp" android:src="@drawable/ic_pause" />
                               <ImageView android:id="@+id/btnNextVideo" android:layout_width="38dp" android:layout_height="38dp" android:layout_marginStart="28dp" android:padding="6dp" android:src="@drawable/ic_next" />
                           </LinearLayout>
                           <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:orientation="horizontal">
@@ -563,7 +659,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/nexaplay/video/VaultManager.java
           package com.nexaplay.video;
-
+          
           import android.content.Context;
           import android.content.SharedPreferences;
           import android.util.Base64;
@@ -590,7 +686,7 @@ jobs:
           import javax.crypto.spec.IvParameterSpec;
           import javax.crypto.spec.PBEKeySpec;
           import javax.crypto.spec.SecretKeySpec;
-
+          
           public class VaultManager {
               private static final String PREF = "nexa_vault_prefs";
               private static final String KEY_ALIAS = "NexaPlayVaultAESGCMv2";
@@ -598,14 +694,14 @@ jobs:
               private static final int GCM_TAG_BITS = 128;
               private final Context context;
               private final SharedPreferences prefs;
-
+          
               public VaultManager(Context ctx) {
                   context = ctx.getApplicationContext();
                   prefs = context.getSharedPreferences(PREF, Context.MODE_PRIVATE);
               }
-
+          
               public boolean hasPin() { return prefs.contains("pin_hash"); }
-
+          
               public void setPin(String pin) {
                   byte[] salt = new byte[16];
                   new SecureRandom().nextBytes(salt);
@@ -613,7 +709,7 @@ jobs:
                       .putString("pin_hash", hashPin(pin, salt)).apply();
                   getOrCreateGcmKey();
               }
-
+          
               public boolean verifyPin(String pin) {
                   String saltText = prefs.getString("pin_salt", null);
                   if (saltText != null) {
@@ -627,7 +723,7 @@ jobs:
                   if (legacyOk) setPin(pin);
                   return legacyOk;
               }
-
+          
               private String hashPin(String pin, byte[] salt) {
                   try {
                       PBEKeySpec spec = new PBEKeySpec(pin.toCharArray(), salt, 120000, 256);
@@ -636,11 +732,11 @@ jobs:
                       return Base64.encodeToString(out, Base64.NO_WRAP);
                   } catch (Exception e) { throw new IllegalStateException("PIN hashing unavailable", e); }
               }
-
+          
               private boolean constantTimeEquals(String a, String b) {
                   return MessageDigest.isEqual(a.getBytes(java.nio.charset.StandardCharsets.UTF_8), b.getBytes(java.nio.charset.StandardCharsets.UTF_8));
               }
-
+          
               private String sha256(String in) {
                   try {
                       byte[] b = MessageDigest.getInstance("SHA-256").digest(in.getBytes("UTF-8"));
@@ -649,7 +745,7 @@ jobs:
                       return sb.toString();
                   } catch (Exception e) { return ""; }
               }
-
+          
               private SecretKey getOrCreateGcmKey() {
                   try {
                       KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
@@ -667,7 +763,7 @@ jobs:
                       return generator.generateKey();
                   } catch (Exception e) { throw new IllegalStateException("Secure Vault key unavailable", e); }
               }
-
+          
               // Read-only compatibility key for Vault files encrypted by NexaPlay v2.0 (AES-CBC).
               private SecretKey getLegacyKey() {
                   try {
@@ -676,13 +772,13 @@ jobs:
                       return new SecretKeySpec(Base64.decode(b64, Base64.NO_WRAP), "AES");
                   } catch (Exception e) { return null; }
               }
-
+          
               private File getVaultDir() {
                   File dir = new File(context.getFilesDir(), "vault");
                   if (!dir.exists()) { dir.mkdirs(); try { new File(dir, ".nomedia").createNewFile(); } catch (Exception ignored) {} }
                   return dir;
               }
-
+          
               public boolean encryptIntoVault(VideoItem item) {
                   File src = new File(item.path);
                   if (!src.isFile()) return false;
@@ -719,7 +815,7 @@ jobs:
                       return false;
                   }
               }
-
+          
               public File decryptToTemp(VideoItem item) {
                   File src = new File(getVaultDir(), item.vaultFileName);
                   if (!src.isFile()) return null;
@@ -727,13 +823,13 @@ jobs:
                   File temp = new File(context.getCacheDir(), "vault_play_" + UUID.randomUUID() + ext);
                   try (FileInputStream fis = new FileInputStream(src)) {
                       byte[] header = new byte[4];
-                      int got = fis.read(header);
+                      int got = readUpTo(fis, header, 0, header.length);
                       Cipher cipher;
                       if (got == 4 && MessageDigest.isEqual(header, MAGIC)) {
                           int ivLength = fis.read();
                           if (ivLength < 12 || ivLength > 16) throw new java.io.IOException("Invalid Vault IV");
                           byte[] iv = new byte[ivLength];
-                          if (fis.read(iv) != ivLength) throw new java.io.IOException("Truncated Vault file");
+                          readFully(fis, iv, 0, ivLength);
                           cipher = Cipher.getInstance("AES/GCM/NoPadding");
                           cipher.init(Cipher.DECRYPT_MODE, getOrCreateGcmKey(), new GCMParameterSpec(GCM_TAG_BITS, iv));
                       } else {
@@ -752,6 +848,10 @@ jobs:
                           int n;
                           while ((n = cis.read(buffer)) != -1) fos.write(buffer, 0, n);
                       }
+                      if (item.size > 0 && temp.length() != item.size) {
+                          temp.delete();
+                          throw new java.io.IOException("Vault file size does not match its metadata");
+                      }
                       return temp;
                   } catch (Exception e) {
                       temp.delete();
@@ -759,36 +859,76 @@ jobs:
                       return null;
                   }
               }
-
+          
               public boolean restoreFromVault(VideoItem item) {
                   File encrypted = new File(getVaultDir(), item.vaultFileName);
                   File temp = decryptToTemp(item);
                   if (temp == null) return false;
+          
                   File target = new File(item.path);
-                  File staging = new File(target.getParentFile(), target.getName() + ".nexatmp");
+                  File parent = target.getAbsoluteFile().getParentFile();
+                  if (parent == null) { temp.delete(); return false; }
+                  File staging = new File(parent, target.getName() + ".nexatmp");
+                  File backup = new File(parent, target.getName() + ".nexabackup-" + UUID.randomUUID());
+                  boolean backedUp = false;
+                  boolean installed = false;
                   try {
-                      if (target.getParentFile() != null) target.getParentFile().mkdirs();
-                      try (FileInputStream fis = new FileInputStream(temp); FileOutputStream fos = new FileOutputStream(staging)) {
-                          byte[] buffer = new byte[65536]; int n;
+                      if (!parent.exists() && !parent.mkdirs()) throw new java.io.IOException("Cannot create destination folder");
+                      try (FileInputStream fis = new FileInputStream(temp);
+                           FileOutputStream fos = new FileOutputStream(staging)) {
+                          byte[] buffer = new byte[65536];
+                          int n;
                           while ((n = fis.read(buffer)) != -1) fos.write(buffer, 0, n);
+                          fos.flush();
+                          fos.getFD().sync();
                       }
-                      if (target.exists() && !target.delete()) throw new java.io.IOException("Cannot replace destination");
-                      if (!staging.renameTo(target)) throw new java.io.IOException("Cannot restore file");
-                      encrypted.delete();
+                      if (item.size > 0 && staging.length() != item.size)
+                          throw new java.io.IOException("Restored file size does not match metadata");
+          
+                      // Keep the existing destination until the decrypted staging file is complete.
+                      if (target.exists()) {
+                          if (!target.renameTo(backup)) throw new java.io.IOException("Cannot protect existing destination");
+                          backedUp = true;
+                      }
+                      if (!staging.renameTo(target)) throw new java.io.IOException("Cannot install restored file");
+                      installed = true;
+          
+                      // Do not remove the Vault entry unless the encrypted original was removed.
+                      if (!encrypted.delete()) throw new java.io.IOException("Restored, but encrypted copy could not be removed");
                       removeMeta(item.vaultFileName);
+                      if (backedUp) backup.delete();
                       return true;
                   } catch (Exception e) {
-                      staging.delete();
+                      if (!installed && backedUp && backup.exists() && !target.exists()) backup.renameTo(target);
+                      else if (installed && backedUp) backup.delete();
                       android.util.Log.e("NexaVault", "Vault restore failed", e);
                       return false;
-                  } finally { temp.delete(); }
+                  } finally {
+                      staging.delete();
+                      temp.delete();
+                  }
               }
-
+          
+              private static int readUpTo(FileInputStream in, byte[] data, int offset, int length) throws java.io.IOException {
+                  int total = 0;
+                  while (total < length) {
+                      int n = in.read(data, offset + total, length - total);
+                      if (n < 0) break;
+                      total += n;
+                  }
+                  return total;
+              }
+          
+              private static void readFully(FileInputStream in, byte[] data, int offset, int length) throws java.io.IOException {
+                  int total = readUpTo(in, data, offset, length);
+                  if (total != length) throw new java.io.IOException("Truncated Vault header");
+              }
+          
               public void deleteVaultItem(VideoItem item) {
                   new File(getVaultDir(), item.vaultFileName).delete();
                   removeMeta(item.vaultFileName);
               }
-
+          
               private boolean saveMeta(VideoItem item, String encName) {
                   try {
                       JSONArray arr = new JSONArray(prefs.getString("vault_meta", "[]"));
@@ -801,7 +941,7 @@ jobs:
                       return true;
                   } catch (Exception e) { return false; }
               }
-
+          
               private void removeMeta(String encName) {
                   try {
                       JSONArray arr = new JSONArray(prefs.getString("vault_meta", "[]"));
@@ -812,7 +952,7 @@ jobs:
                       prefs.edit().putString("vault_meta", next.toString()).commit();
                   } catch (Exception ignored) {}
               }
-
+          
               public ArrayList<VideoItem> getVaultVideos() {
                   ArrayList<VideoItem> list = new ArrayList<>();
                   try {
@@ -835,7 +975,7 @@ jobs:
 
           cat << 'EOF' > app/src/main/java/com/nexaplay/video/Adapters.java
           package com.nexaplay.video;
-
+          
           import android.graphics.Bitmap;
           import android.media.ThumbnailUtils;
           import android.os.Build;
@@ -855,9 +995,11 @@ jobs:
           import java.util.ArrayList;
           import java.util.HashSet;
           import java.util.Locale;
+          import java.text.SimpleDateFormat;
+          import java.util.Date;
           import java.util.concurrent.ExecutorService;
           import java.util.concurrent.Executors;
-
+          
           class FolderAdapter extends RecyclerView.Adapter<FolderAdapter.VH> {
               interface OnFolderClick { void onClick(FolderItem f); void onLongClick(FolderItem f); }
               private final ArrayList<FolderItem> items;
@@ -879,7 +1021,7 @@ jobs:
                   VH(View v) { super(v); tvName = v.findViewById(R.id.tvFolderName); tvCount = v.findViewById(R.id.tvVideoCount); }
               }
           }
-
+          
           class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VH> {
               interface OnVideoAction {
                   void onPlay(int pos);
@@ -895,7 +1037,7 @@ jobs:
               private static final LruCache<String, Bitmap> cache = new LruCache<String, Bitmap>(10 * 1024 * 1024) {
                   @Override protected int sizeOf(String k, Bitmap v) { return v.getByteCount(); }
               };
-
+          
               VideoAdapter(ArrayList<VideoItem> items, HashSet<String> selected, boolean showExt, OnVideoAction l) {
                   this.items = items; this.selectedPaths = selected; this.showExt = showExt; this.listener = l;
               }
@@ -912,9 +1054,9 @@ jobs:
                   h.tvBadgeSrt.setVisibility(item.hasSrt ? View.VISIBLE : View.GONE);
                   h.tvBadge4k.setVisibility(item.isAbove1080p() ? View.VISIBLE : View.GONE);
                   long mb = Math.max(1, item.size / (1024 * 1024));
-                  h.tvMeta.setText(item.isVaultItem ? "AES-256 Encrypted" : (item.width > 0 ? item.width + "x" + item.height + " • " : "") + mb + " MB");
+                  h.tvMeta.setText(item.isVaultItem ? "AES-256 Encrypted" : new SimpleDateFormat("MMM d", Locale.getDefault()).format(new Date(item.dateAdded * 1000L)));
                   h.root.setBackgroundColor(selectedPaths.contains(item.path) ? 0xFF1A2A44 : 0x00000000);
-
+          
                   h.ivThumb.setImageBitmap(null);
                   h.ivThumb.setTag(item.path);
                   if (!item.isVaultItem && !item.isNetworkItem) {
@@ -935,7 +1077,7 @@ jobs:
                   }
                   h.itemView.setOnClickListener(v -> {
                       if (!selectedPaths.isEmpty()) listener.onToggleSelect(item);
-                      else listener.onPlay(h.getAdapterPosition());
+                      else { int adapterPos = h.getBindingAdapterPosition(); if (adapterPos != RecyclerView.NO_POSITION) listener.onPlay(adapterPos); }
                   });
                   h.itemView.setOnLongClickListener(v -> { listener.onToggleSelect(item); return true; });
                   h.btnMore.setOnClickListener(v -> listener.onMore(item, v));
