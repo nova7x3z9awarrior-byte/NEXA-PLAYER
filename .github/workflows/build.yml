@@ -2156,5 +2156,30 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NexaPlay-2.1-Release-APK
-          path: app/build/outputs/apk/release/app-release.apk
+         - name: Find and Package APK
+        shell: bash
+        run: |
+          mkdir -p dist
+
+          APK="app/build/outputs/apk/release/app-release.apk"
+
+          if [ ! -f "$APK" ]; then
+            echo "ERROR: Release APK was not generated!"
+            find app/build/outputs -type f || true
+            exit 1
+          fi
+
+          cp "$APK" dist/NexaPlay-2.1.apk
+
+          cd dist
+          zip -j NexaPlay-2.1-Release.zip NexaPlay-2.1.apk
+
+      - name: Upload APK and ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexaPlay-2.1-Release
+          path: |
+            dist/NexaPlay-2.1.apk
+            dist/NexaPlay-2.1-Release.zip
+          if-no-files-found: error
+          retention-days: 14
