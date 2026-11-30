@@ -134,7 +134,7 @@ jobs:
               <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
                   <ImageView android:id="@+id/btnBackMain" android:layout_width="32dp" android:layout_height="32dp" android:padding="5dp" android:src="@drawable/ic_back" android:visibility="gone" />
                   <ImageView android:id="@+id/ivBrandLogo" android:layout_width="112dp" android:layout_height="32dp" android:scaleType="fitCenter" android:src="@drawable/ic_logo" />
-                  <TextView android:id="@+id/tvTopTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="Nexa Player" android:textColor="#3B82F6" android:textSize="18.5sp" android:textStyle="bold" android:visibility="gone" />
+                  <TextView android:id="@+id/tvTopTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:text="Player" android:textColor="#3B82F6" android:textSize="18.5sp" android:textStyle="bold" android:visibility="gone" />
                   <ImageView android:id="@+id/btnSearch" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_search" />
                   <ImageView android:id="@+id/btnTopMore" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_more" />
               </LinearLayout>
@@ -226,12 +226,12 @@ jobs:
                   <LinearLayout android:id="@+id/topArea" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="4dp">
                       <TextView android:id="@+id/tvPlayerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="middle" android:gravity="center" android:paddingHorizontal="44dp" android:shadowColor="#CC000000" android:shadowRadius="4" android:singleLine="true" android:textColor="#D1D5DB" android:textSize="11.5sp" />
                       <LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
-                          <ImageView android:id="@+id/btnPlayerBack" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_back" />
-                          <ImageView android:id="@+id/btnPlaylistQueue" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginStart="6dp" android:padding="6dp" android:src="@drawable/ic_playlist" />
+                          <ImageView android:id="@+id/btnPlayerBack" android:layout_width="42dp" android:layout_height="42dp" android:padding="7dp" android:src="@drawable/ic_back" />
+                          <ImageView android:id="@+id/btnPlaylistQueue" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginStart="8dp" android:padding="7dp" android:src="@drawable/ic_playlist" />
                           <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="8dp" android:padding="6dp" android:src="@drawable/ic_screenshot" />
-                          <ImageView android:id="@+id/btnMute" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="8dp" android:padding="6dp" android:src="@drawable/ic_volume" />
-                          <ImageView android:id="@+id/btnRotate" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_rotate" />
+                          <ImageView android:id="@+id/btnScreenshot" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_screenshot" />
+                          <ImageView android:id="@+id/btnMute" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_volume" />
+                          <ImageView android:id="@+id/btnRotate" android:layout_width="42dp" android:layout_height="42dp" android:padding="7dp" android:src="@drawable/ic_rotate" />
                       </LinearLayout>
                   </LinearLayout>
                   <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true" android:gravity="center" android:orientation="horizontal">
@@ -240,17 +240,17 @@ jobs:
                       <ImageView android:id="@+id/btnNextVideo" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="34dp" android:background="@drawable/bg_pill_circle" android:padding="9dp" android:src="@drawable/ic_next" />
                   </LinearLayout>
                   <LinearLayout android:id="@+id/bottomControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingBottom="8dp">
-                      <LinearLayout android:layout_width="match_parent" android:layout_height="38dp" android:gravity="center_vertical" android:orientation="horizontal">
-                          <ImageView android:id="@+id/btnLockScreen" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_unlock" />
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal">
+                          <ImageView android:id="@+id/btnLockScreen" android:layout_width="44dp" android:layout_height="44dp" android:padding="8dp" android:src="@drawable/ic_unlock" />
                           <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-                          <ImageView android:id="@+id/btnAudioTrack" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_audio" />
-                          <ImageView android:id="@+id/btnSubtitles" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_sub" />
-                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_headphone" />
-                          <ImageView android:id="@+id/btnPip" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_pip" />
-                          <ImageView android:id="@+id/btnSpeed" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginEnd="10dp" android:padding="6dp" android:src="@drawable/ic_speed" />
-                          <ImageView android:id="@+id/btnPlaybackMore" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:src="@drawable/ic_play_settings" />
+                          <ImageView android:id="@+id/btnAudioTrack" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_audio" />
+                          <ImageView android:id="@+id/btnSubtitles" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_sub" />
+                          <ImageView android:id="@+id/btnBgPlay" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_headphone" />
+                          <ImageView android:id="@+id/btnPip" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_pip" />
+                          <ImageView android:id="@+id/btnSpeed" android:layout_width="42dp" android:layout_height="42dp" android:layout_marginEnd="12dp" android:padding="7dp" android:src="@drawable/ic_speed" />
+                          <ImageView android:id="@+id/btnPlaybackMore" android:layout_width="42dp" android:layout_height="42dp" android:padding="7dp" android:src="@drawable/ic_play_settings" />
                       </LinearLayout>
-                      <SeekBar android:id="@+id/seekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="22dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:progressDrawable="@drawable/seek_progress" android:splitTrack="false" android:thumb="@drawable/seek_thumb" />
+                      <SeekBar android:id="@+id/seekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="28dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:progressDrawable="@drawable/seek_progress" android:splitTrack="false" android:thumb="@drawable/seek_thumb" />
                       <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="6dp">
                           <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:shadowColor="#CC000000" android:shadowRadius="4" android:text="00:00" android:textColor="#D1D5DB" android:textSize="11.5sp" />
                           <TextView android:id="@+id/tvRemainingTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:shadowColor="#CC000000" android:shadowRadius="4" android:text="-00:00" android:textColor="#D1D5DB" android:textSize="11.5sp" />
@@ -873,7 +873,7 @@ jobs:
                   tvAllFoldersDrop.setText(category == 1 ? "All videos  ▾" : "All folders  ▾"); fabResumePill.setVisibility(View.VISIBLE); tvResumeTitle.setText(prefs.getLastTitle());
                   findViewById(R.id.btnSearch).setVisibility(View.VISIBLE); updateLayoutManager();
                   if (openFolder != null) { for (FolderItem f : allFolders) if (f.name.equals(openFolder.name)) { openFolder = f; break; } btnBackMain.setVisibility(View.VISIBLE); ivBrandLogo.setVisibility(View.GONE); tvTopTitle.setText(openFolder.name); tvTopTitle.setTextColor(Color.WHITE); currentVideos.clear(); currentVideos.addAll(openFolder.videos); showVideoList(); return; }
-                  if (category > 1) { btnBackMain.setVisibility(View.VISIBLE); ivBrandLogo.setVisibility(View.GONE); tvTopTitle.setTextColor(Color.WHITE); } else { btnBackMain.setVisibility(View.GONE); ivBrandLogo.setVisibility(View.VISIBLE); tvTopTitle.setText("Nexa Player"); tvTopTitle.setTextColor(0xFF3B82F6); }
+                  if (category > 1) { btnBackMain.setVisibility(View.VISIBLE); ivBrandLogo.setVisibility(View.GONE); tvTopTitle.setTextColor(Color.WHITE); } else { btnBackMain.setVisibility(View.GONE); ivBrandLogo.setVisibility(View.VISIBLE); tvTopTitle.setText("Player"); tvTopTitle.setTextColor(0xFF3B82F6); }
                   if (category == 0) { sortFolders(allFolders); filteredFolders.clear(); filteredFolders.addAll(allFolders); attachFolderAdapter(); }
                   else if (category == 1) { currentVideos.clear(); currentVideos.addAll(allVideos); showVideoList(); }
                   else if (category == 2) { tvTopTitle.setText("Recently Played"); currentVideos.clear(); for (String hp : prefs.getHistoryPaths()) for (VideoItem v : allVideos) if (v.path.equals(hp)) { currentVideos.add(v); break; } showVideoList(); }
@@ -1011,7 +1011,7 @@ jobs:
                   showSystemNavigationBar();
                   if (PlaylistHolder.currentList.isEmpty() && getIntent().hasExtra("fallback_path")) { VideoItem fb = new VideoItem(); fb.path = getIntent().getStringExtra("fallback_path"); fb.title = getIntent().getStringExtra("fallback_title"); PlaylistHolder.currentList.add(fb); PlaylistHolder.currentIndex = 0; }
                   try {
-                      ArrayList<String> opts = new ArrayList<>(); opts.add("--aout=opensles"); opts.add("--audio-time-stretch"); opts.add("--input-fast-seek"); opts.add("--file-caching=250"); opts.add("--network-caching=400"); opts.add("--drop-late-frames"); opts.add("--skip-frames"); opts.add("--avcodec-fast"); opts.add("--avcodec-threads=0"); opts.add("--no-stats"); opts.add("--freetype-fontsize=" + prefs.getSubSize()); opts.add("--subsdec-encoding=" + prefs.getSubEncoding()); if (prefs.isStereoMono()) opts.add("--stereo-mode=4");
+                      ArrayList<String> opts = new ArrayList<>(); opts.add("--aout=opensles"); opts.add("--audio-time-stretch"); opts.add("--input-fast-seek"); opts.add("--file-caching=450"); opts.add("--network-caching=900"); opts.add("--drop-late-frames"); opts.add("--skip-frames"); opts.add("--avcodec-fast"); opts.add("--avcodec-threads=0"); opts.add("--no-stats"); opts.add("--freetype-fontsize=" + prefs.getSubSize()); opts.add("--subsdec-encoding=" + prefs.getSubEncoding()); if (prefs.isStereoMono()) opts.add("--stereo-mode=4");
                       mLibVLC = new LibVLC(this, opts); mMediaPlayer = new MediaPlayer(mLibVLC); mMediaPlayer.attachViews(mVideoLayout, null, true, false);
                   } catch (Throwable t) { Toast.makeText(this, "Player error: " + t.getMessage(), Toast.LENGTH_LONG).show(); finish(); return; }
                   btnBgPlay.setAlpha(isBgPlay ? 1.0f : 0.6f); setupEvents(); setupButtons(); setupGestures();
@@ -1053,7 +1053,7 @@ jobs:
                   if (mLibVLC == null || mMediaPlayer == null) return;
                   try {
                       Media media = playPath.startsWith("http") || playPath.startsWith("rtsp") ? new Media(mLibVLC, Uri.parse(playPath)) : new Media(mLibVLC, playPath);
-                      media.addOption(":input-fast-seek"); media.addOption(":file-caching=150"); media.addOption(":avcodec-fast"); media.addOption(":drop-late-frames"); media.addOption(":skip-frames");
+                      media.addOption(":input-fast-seek"); media.addOption(":file-caching=450"); media.addOption(":network-caching=900"); media.addOption(":avcodec-fast"); media.addOption(":drop-late-frames"); media.addOption(":skip-frames");
                       if (decoderMode == 3) media.setHWDecoderEnabled(false, false); else media.setHWDecoderEnabled(true, decoderMode == 2);
                       mMediaPlayer.setMedia(media); media.release(); pendingResumeApplied = false; totalLen = 0;
                       pendingResumeMs = (prefs.isResumeEnabled() && keyPath != null && !playPath.startsWith("http")) ? prefs.getPosition(keyPath) : 0;
@@ -1068,7 +1068,7 @@ jobs:
                       if (isFinishing() || isDestroyed() || mMediaPlayer == null) return;
                       if (ev.type == MediaPlayer.Event.LengthChanged) { long len = ev.getLengthChanged(); if (len > 0) { totalLen = len; seekBar.setMax((int) len); tvRemainingTime.setText("-" + fmt(len)); } }
                       else if (ev.type == MediaPlayer.Event.TimeChanged) { long t = ev.getTimeChanged(); if (abPointA >= 0 && abPointB > abPointA && t >= abPointB) mMediaPlayer.setTime(abPointA); if (!isDraggingSeek) { seekBar.setProgress((int) t); tvCurrentTime.setText(fmt(t)); tvRemainingTime.setText("-" + fmt(Math.max(0, totalLen - t))); } }
-                      else if (ev.type == MediaPlayer.Event.Playing) { btnPlayPause.setImageResource(R.drawable.ic_pause); mMediaPlayer.setVolume(isMuted ? 0 : volumeBoost); btnMute.setImageResource(isMuted ? R.drawable.ic_mute : R.drawable.ic_volume); if (!pendingResumeApplied && pendingResumeMs > 3000) { pendingResumeApplied = true; mMediaPlayer.setTime(pendingResumeMs); } }
+                      else if (ev.type == MediaPlayer.Event.Playing) { btnPlayPause.setImageResource(R.drawable.ic_pause); mMediaPlayer.setVolume(isMuted ? 0 : volumeBoost); btnMute.setImageResource(isMuted ? R.drawable.ic_mute : R.drawable.ic_volume); btnMute.setAlpha(isMuted ? 0.65f : 1.0f); if (!pendingResumeApplied && pendingResumeMs > 3000) { pendingResumeApplied = true; mMediaPlayer.setTime(pendingResumeMs); } }
                       else if (ev.type == MediaPlayer.Event.Paused) btnPlayPause.setImageResource(R.drawable.ic_play);
                       else if (ev.type == MediaPlayer.Event.EndReached) { if (repeatMode == 1) playCurrentIndex(); else if (PlaylistHolder.currentIndex + 1 < PlaylistHolder.currentList.size() && (prefs.isAutoNext() || repeatMode == 2)) { PlaylistHolder.currentIndex++; playCurrentIndex(); } else if (repeatMode == 2) { PlaylistHolder.currentIndex = 0; playCurrentIndex(); } }
                       else if (ev.type == MediaPlayer.Event.EncounteredError) Toast.makeText(this, "Playback error — try switching HW/SW", Toast.LENGTH_SHORT).show();
@@ -1076,7 +1076,7 @@ jobs:
                   seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                       @Override public void onProgressChanged(SeekBar sb, int p, boolean u) { if (u) { tvCurrentTime.setText(fmt(p)); tvRemainingTime.setText("-" + fmt(Math.max(0, totalLen - p))); } }
                       @Override public void onStartTrackingTouch(SeekBar sb) { isDraggingSeek = true; handler.removeCallbacks(hideRun); }
-                      @Override public void onStopTrackingTouch(SeekBar sb) { isDraggingSeek = false; if (mMediaPlayer != null) { long target = Math.max(0L, Math.min((long) sb.getProgress(), totalLen > 0 ? totalLen : (long) sb.getProgress())); tvCurrentTime.setText(fmt(target)); tvRemainingTime.setText("-" + fmt(Math.max(0L, totalLen - target))); mMediaPlayer.setTime(target); } scheduleHide(); }
+                      @Override public void onStopTrackingTouch(SeekBar sb) { isDraggingSeek = false; if (mMediaPlayer != null) { long target = Math.max(0L, Math.min((long) sb.getProgress(), totalLen > 0 ? totalLen : Long.MAX_VALUE)); tvCurrentTime.setText(fmt(target)); tvRemainingTime.setText("-" + fmt(Math.max(0L, totalLen - target))); mMediaPlayer.setTime(target); } scheduleHide(); }
                   });
               }
 
@@ -1084,7 +1084,7 @@ jobs:
                   findViewById(R.id.btnPlayerBack).setOnClickListener(v -> finish());
                   findViewById(R.id.btnPlaylistQueue).setOnClickListener(v -> showQueueDialog());
                   findViewById(R.id.btnScreenshot).setOnClickListener(v -> takeScreenshot());
-                  btnMute.setOnClickListener(v -> { isMuted = !isMuted; if (mMediaPlayer != null) mMediaPlayer.setVolume(isMuted ? 0 : volumeBoost); btnMute.setImageResource(isMuted ? R.drawable.ic_mute : R.drawable.ic_volume); btnMute.setAlpha(isMuted ? 0.65f : 1.0f); showHud(isMuted ? "Muted" : "Unmuted"); });
+                  btnMute.setOnClickListener(v -> { isMuted = !isMuted; if (mMediaPlayer != null) { mMediaPlayer.setVolume(isMuted ? 0 : volumeBoost); } btnMute.setImageResource(isMuted ? R.drawable.ic_mute : R.drawable.ic_volume); btnMute.setAlpha(isMuted ? 0.65f : 1.0f); showHud(isMuted ? "Muted" : "Unmuted"); });
                   findViewById(R.id.btnRotate).setOnClickListener(v -> toggleOrientation());
                   btnPlayPause.setOnClickListener(v -> { if (mMediaPlayer != null) { if (mMediaPlayer.isPlaying()) mMediaPlayer.pause(); else mMediaPlayer.play(); } scheduleHide(); });
                   findViewById(R.id.btnPrevVideo).setOnClickListener(v -> { if (PlaylistHolder.currentIndex > 0) { saveCurrentPos(); PlaylistHolder.currentIndex--; playCurrentIndex(); } });
