@@ -72,7 +72,7 @@ jobs:
           s bg_play_panel rectangle "#191919" '<corners android:radius="28dp"/>'
 
           printf 'pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS);repositories{google();mavenCentral()}}\nrootProject.name="NexaPlayer"\ninclude ":app"\n' > settings.gradle
-          printf 'plugins { id "com.android.application" version "8.13.2" apply false }\n' > build.gradle
+          printf 'plugins { id "com.android.application" version "9.5.3" apply false }\n' > build.gradle
           printf 'org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\nandroid.useAndroidX=true\nandroid.nonTransitiveRClass=true\norg.gradle.caching=true\norg.gradle.parallel=true\n' > gradle.properties
           printf -- '-keep class org.videolan.libvlc.** { *; }\n-keep class org.videolan.medialibrary.** { *; }\n-keepclasseswithmembernames class * { native <methods>; }\n-dontwarn org.videolan.**\n' > app/proguard-rules.pro
 
@@ -1255,7 +1255,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.13'
+          gradle-version: '9.9.3'
 
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
