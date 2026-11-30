@@ -1106,8 +1106,6 @@ jobs:
                   findViewById(R.id.btnRotate).setOnClickListener(v -> toggleOrientation());
                   btnPlayPause.setOnClickListener(v -> { if (mMediaPlayer != null) { if (mMediaPlayer.isPlaying()) mMediaPlayer.pause(); else mMediaPlayer.play(); } scheduleHide(); });
                   findViewById(R.id.btnSeekBack10).setOnClickListener(v -> { if (mMediaPlayer != null) { long t=Math.max(0,mMediaPlayer.getTime()-10000); seekToPosition(t); showSeekHud(t,-10000); } });
-                  findViewById(R.id.btnSeekForward10).setOnClickListener(v -> { if (mMediaPlayer != null) { long t=Math.min(Math.max(0,mMediaPlayer.getLength()),mMediaPlayer.getTime()+10000); seekToPosition(t); showSeekHud(t,10000); } });
-                  findViewById(R.id.btnFullscreen).setOnClickListener(v -> toggleOrientation());
                   findViewById(R.id.btnPrevVideo).setOnClickListener(v -> { if (PlaylistHolder.currentIndex > 0) { saveCurrentPos(); PlaylistHolder.currentIndex--; playCurrentIndex(); } });
                   findViewById(R.id.btnNextVideo).setOnClickListener(v -> { if (PlaylistHolder.currentIndex + 1 < PlaylistHolder.currentList.size()) { saveCurrentPos(); PlaylistHolder.currentIndex++; playCurrentIndex(); } });
                   findViewById(R.id.btnAudioTrack).setOnClickListener(v -> showTrackDialog(true));
